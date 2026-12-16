@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>The New York Open — $1 Price Action Trading Course | Shannon Taylor</title>
+<meta name="description" content="The New York Open: a $1 price-action trading course by Shannon Taylor. Support and resistance, Japanese candlesticks, and the 10–11 a.m. New York window. No indicators. Education only.">
+<meta name="author" content="Shannon Taylor">
+<style>
+  :root{
+    --paper:#f4efe3; --paper2:#ebe4d4; --card:#fffbf2; --ink:#10151d; --ink2:#222c38; --muted:#5c6673;
+    --line:#d7ccb8; --gold:#b8832c; --gold2:#e6bd6c; --dark:#0b0e14; --dark2:#111823; --darkline:#26303d;
+    --up:#3dae86; --down:#df6a5a; --radius:22px; --shadow:0 22px 55px rgba(20,15,5,.14);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--paper);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;clip-path:none;background:#fff;color:#000;padding:8px;z-index:300}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  h1,h2,h3{letter-spacing:-.02em}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,7.5vw,46px);line-height:1.03;margin:0 0 12px}
+  h3{font-size:18px;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+  section{padding:52px 0 8px}
+  .kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:8px}
+  .lead{font-size:19px;line-height:1.55;color:#2a3542}
+  .lead b{color:var(--ink)}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:80;background:rgba(11,14,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1d2530;color:#f1ead9}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1020px;margin:0 auto;padding:10px 18px}
+  .tb-brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .tb-mark{width:31px;height:31px;flex:0 0 auto}
+  .tb-name{font-family:var(--serif);font-size:15px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-by{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9da7b3;font-weight:700}
+  .tb-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--gold2);color:#160f02;font-weight:800;font-size:13.5px;border-radius:999px;padding:9px 14px;white-space:nowrap}
+  .tb-cta:hover{background:#f3d48d}
+
+  /* ---------- hero ---------- */
+  .hero{background:radial-gradient(110% 100% at 88% -5%,#1e2c3f 0%,var(--dark) 58%,#07090d 100%);color:#f6f0e3;padding:34px 0 46px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-25%;bottom:-55%;width:70%;height:90%;background:radial-gradient(circle,rgba(230,189,108,.18),transparent 65%);pointer-events:none}
+  .hero-grid{display:grid;gap:26px;align-items:center;position:relative;z-index:1}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.04fr .96fr;gap:34px}}
+  .hero .eyebrow{color:var(--gold2)}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,11.5vw,80px);line-height:.95;letter-spacing:-.035em;margin:0 0 16px}
+  .hero h1 em{font-style:italic;color:var(--gold2)}
+  .hero .lede{color:#cfd6df;font-size:17px;max-width:56ch;margin-bottom:18px}
+  .hero .lede b{color:#fff5e1}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 21px;font-weight:800;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .13s ease,box-shadow .13s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(180deg,#f0cd82,#dba94c);color:#1a1204;box-shadow:0 12px 28px rgba(214,168,75,.25)}
+  .btn-ghost{border-color:#3a4657;color:#f1ead9;background:rgba(255,255,255,.04)}
+  .btn-dark{background:var(--ink);color:#f8f0df}
+  .fine{font-size:12.5px;color:#98a3b0;margin-top:12px;max-width:56ch}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .fact{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid #35404f;border-radius:999px;padding:6px 11px;color:#e9dfc7;background:rgba(255,255,255,.04)}
+  .hero-art{border:1px solid var(--darkline);border-radius:22px;background:#080b10;overflow:hidden;box-shadow:var(--shadow)}
+  .hero-art svg{display:block;width:100%;height:auto}
+  .art-cap{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-top:1px solid var(--darkline);font-family:var(--mono);font-size:10.5px;color:#8a96a4;letter-spacing:.02em}
+  .price-note{margin-top:12px;font-size:12.5px;color:#b7a67f;font-weight:600}
+
+  /* ---------- generic blocks ---------- */
+  .sec-head{max-width:720px}
+  .grid{display:grid;gap:12px}
+  @media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .card{background:rgba(255,251,242,.86);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 26px rgba(39,31,16,.045)}
+  .card.dark{background:var(--dark2);border-color:var(--darkline);color:#e9e2d2}
+  .card.dark .muted{color:#9da9b7}
+  .card .n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .card p:last-child{margin-bottom:0}
+  .card p{font-size:14.5px;color:#3a4552}
+
+  .steps{counter-reset:s;display:grid;gap:11px;margin:16px 0 0}
+  .step{position:relative;padding:16px 16px 12px 54px;border:1px solid var(--line);border-radius:17px;background:rgba(255,251,242,.84)}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:15px;top:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#f6ecd8;font-weight:800;font-size:13px}
+  .step b{display:block;margin-bottom:3px;font-size:16px}
+  .step p{font-size:14.5px;margin-bottom:5px;color:#394451}
+  .step .tagline{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  .curric{display:grid;gap:10px;margin-top:16px}
+  .mod{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;background:rgba(255,251,242,.86);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+  .mod .mn{font-family:var(--serif);font-size:22px;color:var(--gold);line-height:1}
+  .mod h3{margin:0 0 2px;font-size:16.5px}
+  .mod p{margin:0;font-size:14px;color:#3d4854}
+  .mod .pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:#efe2c4;border:1px solid #d9c48f;color:#74571c;margin-left:4px;vertical-align:2px}
+
+  ul.ticks{list-style:none;padding:0;margin:8px 0 0}
+  ul.ticks li{position:relative;padding-left:27px;margin-bottom:8px;font-size:15px}
+  ul.ticks li:before{content:"";position:absolute;left:2px;top:8px;width:12px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+  ul.xs li:before{border-left-color:var(--down);border-bottom-color:var(--down)}
+
+  .quote{border-left:3px solid var(--gold);padding:2px 0 2px 18px;margin:18px 0;font-family:var(--serif);font-size:21px;line-height:1.45;color:#1c2530}
+  .quote .who{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-top:8px}
+
+  .preview{background:#0e131b;color:#e9e2d2;border:1px solid #273040;border-radius:20px;padding:22px 20px;margin-top:18px}
+  .preview .eyebrow{color:var(--gold2)}
+  .preview h3{font-family:var(--serif);font-weight:500;font-size:25px;margin:0 0 8px}
+  .preview p{color:#c3ccd6;font-size:15px}
+  .preview p b{color:#fff4df}
+  .preview .tiny{font-size:12px;color:#8e9aa8}
+
+  .price-wrap{display:grid;gap:18px;align-items:start}
+  @media(min-width:820px){.price-wrap{grid-template-columns:1.02fr .98fr}}
+  .price-card{background:linear-gradient(180deg,#131b27,#0b0f16);color:#f4ecda;border:1px solid #2a3444;border-radius:24px;padding:26px 22px;box-shadow:var(--shadow)}
+  .price-card .eyebrow{color:var(--gold2)}
+  .price-card .amount{font-family:var(--serif);font-size:76px;line-height:1;letter-spacing:-.04em;margin:6px 0 2px}
+  .price-card .amount span{font-size:22px;font-family:var(--sans);letter-spacing:0;color:#b9c3cf;font-weight:600}
+  .price-card p{color:#bcc6d1;font-size:14.5px}
+  .price-card .btn{width:100%;margin-top:10px}
+  .price-card .after{font-size:12px;color:#8c98a6;margin-top:10px}
+  .price-card ul.ticks li{color:#e6ddca;font-size:14.5px}
+  .price-card ul.ticks li:before{border-left-color:var(--gold2);border-bottom-color:var(--gold2)}
+  .price-side h3{font-family:var(--serif);font-weight:500;font-size:26px;margin-bottom:8px}
+  .price-side p{font-size:15px;color:#3c4754}
+
+  details.faq{border:1px solid var(--line);border-radius:14px;background:rgba(255,251,242,.8);padding:14px 15px;margin-bottom:9px}
+  details.faq summary{cursor:pointer;font-weight:750;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary:after{content:"+";font-family:var(--serif);font-size:21px;line-height:1;color:var(--gold);flex:0 0 auto}
+  details.faq[open] summary:after{content:"–"}
+  details.faq .a{padding-top:9px;font-size:14.5px;color:#3b4653}
+  details.faq .a p:last-child{margin-bottom:0}
+
+  .disclosure{background:#fbf1ec;border:1px solid #e2b8ad;border-radius:18px;padding:18px;margin-top:12px}
+  .disclosure h3{color:#862d20;font-size:15px;letter-spacing:.02em}
+  .disclosure p{font-size:13.5px;color:#5d3a33;margin-bottom:8px}
+  .disclosure p:last-child{margin-bottom:0}
+
+  footer{background:var(--dark);color:#cbd3dc;margin-top:58px}
+  footer .wrap{padding:32px 18px 40px}
+  footer .fbrand{font-family:var(--serif);font-size:21px;letter-spacing:.07em;text-transform:uppercase;color:#f3ebd8;margin-bottom:8px}
+  footer p{font-size:12.5px;line-height:1.65;color:#929dab;margin-bottom:8px}
+  footer a{color:#e6c475}
+  footer .fine{border-top:1px solid #222b38;padding-top:14px;margin-top:16px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="tb-brand">
+      <svg class="tb-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1017" stroke="#2c3746"/>
+        <line x1="12" y1="46" x2="52" y2="46" stroke="#5d6a78" stroke-width="2" stroke-dasharray="3 3"/>
+        <line x1="12" y1="24" x2="52" y2="24" stroke="#c99b43" stroke-width="2"/>
+        <line x1="21" y1="29" x2="21" y2="44" stroke="#4fbf92" stroke-width="3"/><rect x="17" y="33" width="8" height="8" rx="1.5" fill="#4fbf92"/>
+        <line x1="32" y1="18" x2="32" y2="36" stroke="#e3bd6d" stroke-width="3"/><rect x="28" y="22" width="8" height="10" rx="1.5" fill="#e3bd6d"/>
+        <line x1="43" y1="28" x2="43" y2="52" stroke="#e07a6b" stroke-width="3"/><rect x="39" y="34" width="8" height="12" rx="1.5" fill="#e07a6b"/>
+      </svg>
+      <div>
+        <div class="tb-name">The New York Open</div>
+        <div class="tb-by">By Shannon Taylor</div>
+      </div>
+    </div>
+    <a class="tb-cta" href="#get">Get it — $1</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">A $1 price-action course · by Shannon Taylor</div>
+      <h1>Stop guessing the market. <em>Start reading price.</em></h1>
+      <p class="lede">In 2017 I set out to learn how to trade. Stocks, options, Forex, futures — and every technical-analysis strategy I could get my hands on. The one I actually use is the <b>New York Open strategy</b>: pure price action, support and resistance, Japanese candlesticks. <b>No indicators.</b> This is the $1 course I built for everyone who has ever asked me: <b>"Shannon, can you teach me how to trade?"</b></p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#get">Get the course — $1</a>
+        <a class="btn btn-ghost" href="#inside">See what's inside</a>
+      </div>
+      <div class="hero-facts">
+        <span class="fact">8 lessons + start here</span>
+        <span class="fact">Drills &amp; journal</span>
+        <span class="fact">Mobile + printable PDF</span>
+        <span class="fact">One-time $1</span>
+      </div>
+      <p class="fine">Educational only — not financial advice. Trading involves substantial risk of loss. 18+ only. Charts are hypothetical illustrations.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of the New York Open strategy: price reaches a marked resistance level in the 10 to 11 a.m. window and rejects">
+        <rect width="640" height="400" fill="#080b10"/>
+        <g stroke="#18202b" stroke-width="1">
+          <line x1="0" y1="70" x2="640" y2="70"/><line x1="0" y1="140" x2="640" y2="140"/><line x1="0" y1="210" x2="640" y2="210"/><line x1="0" y1="280" x2="640" y2="280"/><line x1="0" y1="350" x2="640" y2="350"/>
+          <line x1="128" y1="0" x2="128" y2="400"/><line x1="256" y1="0" x2="256" y2="400"/><line x1="384" y1="0" x2="384" y2="400"/><line x1="512" y1="0" x2="512" y2="400"/>
+        </g>
+        <!-- zones -->
+        <rect x="20" y="98" width="600" height="30" fill="#e07a6b" opacity=".16"/>
+        <line x1="20" y1="113" x2="620" y2="113" stroke="#e07a6b" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="28" y="86" fill="#e07a6b" font-family="ui-monospace,Menlo,monospace" font-size="12">R1 — marked before the open</text>
+        <rect x="20" y="312" width="600" height="28" fill="#4fbf92" opacity=".16"/>
+        <line x1="20" y1="326" x2="620" y2="326" stroke="#4fbf92" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="28" y="364" fill="#4fbf92" font-family="ui-monospace,Menlo,monospace" font-size="12">S1 — next level down</text>
+        <!-- window -->
+        <rect x="270" y="0" width="118" height="400" fill="#e6bd6c" opacity=".08"/>
+        <line x1="270" y1="0" x2="270" y2="400" stroke="#e6bd6c" stroke-width="1.2" stroke-dasharray="4 5" opacity=".65"/>
+        <line x1="388" y1="0" x2="388" y2="400" stroke="#e6bd6c" stroke-width="1.2" stroke-dasharray="4 5" opacity=".65"/>
+        <text x="329" y="28" text-anchor="middle" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="12">10:00–11:00 ET</text>
+        <!-- candles -->
+        <g stroke-width="2.5">
+          <line x1="52" y1="270" x2="52" y2="330" stroke="#4fbf92"/><rect x="45" y="282" width="14" height="36" rx="2" fill="#4fbf92"/>
+          <line x1="86" y1="258" x2="86" y2="312" stroke="#e07a6b"/><rect x="79" y="268" width="14" height="32" rx="2" fill="#e07a6b"/>
+          <line x1="120" y1="242" x2="120" y2="292" stroke="#4fbf92"/><rect x="113" y="252" width="14" height="28" rx="2" fill="#4fbf92"/>
+          <line x1="154" y1="222" x2="154" y2="272" stroke="#4fbf92"/><rect x="147" y="230" width="14" height="34" rx="2" fill="#4fbf92"/>
+          <line x1="188" y1="214" x2="188" y2="262" stroke="#e07a6b"/><rect x="181" y="224" width="14" height="28" rx="2" fill="#e07a6b"/>
+          <line x1="222" y1="192" x2="222" y2="240" stroke="#4fbf92"/><rect x="215" y="200" width="14" height="30" rx="2" fill="#4fbf92"/>
+          <line x1="256" y1="158" x2="256" y2="206" stroke="#4fbf92"/><rect x="249" y="166" width="14" height="30" rx="2" fill="#4fbf92"/>
+          <line x1="294" y1="86" x2="294" y2="150" stroke="#cfd8e2"/><rect x="287" y="118" width="14" height="18" rx="2" fill="#e07a6b"/>
+          <line x1="326" y1="94" x2="326" y2="168" stroke="#e07a6b"/><rect x="319" y="110" width="14" height="46" rx="2" fill="#e07a6b"/>
+          <line x1="360" y1="140" x2="360" y2="226" stroke="#e07a6b"/><rect x="353" y="152" width="14" height="58" rx="2" fill="#e07a6b"/>
+          <line x1="402" y1="204" x2="402" y2="292" stroke="#e07a6b"/><rect x="395" y="216" width="14" height="56" rx="2" fill="#e07a6b"/>
+          <line x1="436" y1="270" x2="436" y2="340" stroke="#e07a6b"/><rect x="429" y="282" width="14" height="42" rx="2" fill="#e07a6b"/>
+          <line x1="470" y1="300" x2="470" y2="348" stroke="#4fbf92"/><rect x="463" y="310" width="14" height="26" rx="2" fill="#4fbf92"/>
+          <line x1="504" y1="284" x2="504" y2="332" stroke="#4fbf92"/><rect x="497" y="294" width="14" height="26" rx="2" fill="#4fbf92"/>
+          <line x1="538" y1="270" x2="538" y2="318" stroke="#4fbf92"/><rect x="531" y="280" width="14" height="24" rx="2" fill="#4fbf92"/>
+          <line x1="572" y1="254" x2="572" y2="302" stroke="#4fbf92"/><rect x="565" y="264" width="14" height="24" rx="2" fill="#4fbf92"/>
+        </g>
+        <!-- annotations -->
+        <circle cx="294" cy="100" r="18" fill="none" stroke="#e6bd6c" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <text x="420" y="58" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="11.5">rejection wick → bearish engulfing</text>
+        <line x1="360" y1="68" x2="404" y2="54" stroke="#5a6676" stroke-width="1"/>
+        <text x="420" y="268" fill="#9aa7b6" font-family="ui-monospace,Menlo,monospace" font-size="11.5">follow the evidence, not your opinion</text>
+      </svg>
+      <div class="art-cap"><span>Illustration — hypothetical, not a real chart</span><span>NYO / 01</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROBLEM ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Why this course</div>
+      <h2>You don't need all those indicators.</h2>
+      <p class="lead">Most people pile on indicators until the chart looks like a cockpit. Here is what nobody tells you: <b>every indicator is built from price that has already moved.</b> It describes the past. Price is happening now.</p>
+    </div>
+    <div class="grid three" style="margin-top:18px">
+      <div class="card"><span class="n">01</span><h3>Indicators lag price</h3><p>A moving average, RSI or MACD is a calculation on past prices. By the time it tells you something, price has already moved. It is lagging information of what is happening at price.</p></div>
+      <div class="card"><span class="n">02</span><h3>Clutter hides the levels</h3><p>When your chart is full of lines and signals, you stop seeing the only thing that matters: where price actually reacts — support and resistance.</p></div>
+      <div class="card"><span class="n">03</span><h3>Nobody taught you price</h3><p>What does the candle at the level say? Is this a reversal or a continuation? That is the question this course teaches you to answer.</p></div>
+    </div>
+    <div class="quote">"You can use the indicators — but understand that the indicators are lagging information of what's happening at price. Understand price."<span class="who">— Shannon Taylor</span></div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU'LL LEARN ============ -->
+<section id="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">What you'll learn</div>
+      <h2>Read the chart. Not the indicators.</h2>
+    </div>
+    <div class="grid three" style="margin-top:18px">
+      <div class="card"><span class="n">Foundations</span><h3>Trading basics</h3><p>Stocks, options, Forex and futures — what a trade really is, the words you need, and what moves price.</p></div>
+      <div class="card"><span class="n">Zoom</span><h3>Micro &amp; macro</h3><p>How to see the big-picture levels and the small-picture reaction at the same time — and why you need both.</p></div>
+      <div class="card"><span class="n">Focus</span><h3>Why indicators lag</h3><p>What indicators are actually measuring, and the four things to watch instead: level, reaction, candle action, context.</p></div>
+      <div class="card"><span class="n">Candlesticks</span><h3>Japanese candlesticks</h3><p>Bodies, wicks, rejection, engulfing, doji — how to read what buyers and sellers are doing in plain words.</p></div>
+      <div class="card"><span class="n">Structure</span><h3>Support &amp; resistance</h3><p>A repeatable five-step way to mark three to five clean levels before the session — in zones, not laser lines.</p></div>
+      <div class="card"><span class="n">The strategy</span><h3>The New York Open</h3><p>The five steps: before the open → the 10–11 a.m. window → level reached → candle confirms reversal or continuation → risk defined.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">The method</div>
+      <h2>The New York Open strategy, in five steps</h2>
+      <p class="lead">Not trying to guess the market — following smart money. You prepare where price is likely to react, then wait for the evidence.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="tagline">Before the open</span><b>See what happened.</b><p>Review yesterday and the overnight session. Mark previous day's high/low/close, the overnight high/low, and the higher-timeframe levels that matter. Three to five levels. Write them down.</p></div>
+      <div class="step"><span class="tagline">10:00–11:00 a.m. New York</span><b>Wait for the window.</b><p>Let the opening noise settle. Between 10 and 11 a.m. ET, be patient. No level reached in the window = no trade. That is a good outcome too.</p></div>
+      <div class="step"><span class="tagline">The level</span><b>Price reaches a marked level.</b><p>Wait for price to come to you — not the other way around. Watch how it arrives: fast and vertical? A wick that stabs the level and rejects?</p></div>
+      <div class="step"><span class="tagline">The read</span><b>Candle action: reversal or continuation.</b><p>At the level, read the Japanese candlesticks. Rejection or engulfing against the level = reversal. Strong close through the level, then a hold or retest = continuation.</p></div>
+      <div class="step"><span class="tagline">The plan</span><b>Risk defined before you enter.</b><p>Entry, invalidation, target. If any is missing — no trade. You act on the plan you wrote before the session, not on a feeling.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S INSIDE ============ -->
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">What's inside</div>
+      <h2>Eight lessons. One method. A $1 course.</h2>
+      <p class="lead">A complete, mobile-friendly workbook with original diagrams, quick checks, drills, a printable journal and a glossary. Progress saves on your device.</p>
+    </div>
+    <div class="curric">
+      <div class="mod"><div class="mn">00</div><div><h3>Start Here</h3><p>Why this course exists, the whole method in 60 seconds, how to use the workbook, and the full risk disclosure.</p></div></div>
+      <div class="mod"><div class="mn">01</div><div><h3>Trading Basics <span class="pill">Foundations</span></h3><p>What trading is, the four markets (stocks, options, Forex, futures), the five words you need, what moves price, and why most beginners lose.</p></div></div>
+      <div class="mod"><div class="mn">02</div><div><h3>Micro &amp; Macro <span class="pill">Zoom</span></h3><p>The big picture tells you where to look; the close-up tells you when. How to combine both — and why the session clock matters.</p></div></div>
+      <div class="mod"><div class="mn">03</div><div><h3>Why Indicators Lag <span class="pill">Focus</span></h3><p>What indicators really are, why they respond after price moves, and the four things to watch instead: level, reaction, candle action, context.</p></div></div>
+      <div class="mod"><div class="mn">04</div><div><h3>Reading Price I — Japanese Candlesticks <span class="pill">Read</span></h3><p>Anatomy of a candle; rejection wicks, engulfing, doji and strong closes; how to read them <em>at a level</em> — and the two mistakes beginners make.</p></div></div>
+      <div class="mod"><div class="mn">05</div><div><h3>Reading Price II — Support &amp; Resistance <span class="pill">Structure</span></h3><p>A five-step routine to mark clean levels before the open, why levels work, role reversal and retests, and what makes a level worth marking.</p></div></div>
+      <div class="mod"><div class="mn">06</div><div><h3>The New York Open Strategy <span class="pill">The method</span></h3><p>The five steps, the 10–11 a.m. ET window, reversal vs. continuation, what "following smart money" means, what invalidates the setup, and common mistakes.</p></div></div>
+      <div class="mod"><div class="mn">07</div><div><h3>Risk, Psychology &amp; Routine <span class="pill">Survival</span></h3><p>Three rules that outrank any setup, thinking in R, expecting to be wrong, and a daily pre-open / window / post-session routine.</p></div></div>
+      <div class="mod"><div class="mn">08</div><div><h3>Your First 10 Sessions + Glossary <span class="pill">Practice</span></h3><p>A 10-session practice plan, a printable session journal, a mastery checklist, and a plain-English glossary.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO ============ -->
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Who it's for</div>
+      <h2>Built for the person who keeps asking "can you teach me?"</h2>
+    </div>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card">
+        <h3>This is for you if…</h3>
+        <ul class="ticks">
+          <li>You're new to trading and want to start with how price actually works.</li>
+          <li>You already trade — but your chart is full of indicators and you've stopped trusting them.</li>
+          <li>You want a simple, repeatable pre-market routine and a real framework for reading candles at levels.</li>
+          <li>You understand this is education, not a signal service or a get-rich plan.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>This is not for you if…</h3>
+        <ul class="ticks xs">
+          <li>You want someone to tell you what to buy and when to sell. This is not a signal group.</li>
+          <li>You want guaranteed profits or a "can't lose" system. Nothing here is guaranteed.</li>
+          <li>You want a 10-minute shortcut to a Lamborghini. This is a skill that takes repetition.</li>
+          <li>You're under 18.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE PREVIEW ============ -->
+<section id="preview">
+  <div class="wrap">
+    <div class="preview">
+      <div class="eyebrow">A taste from Lesson 03</div>
+      <h3>Why indicators lag</h3>
+      <p>Every indicator is a calculation built from price data that already happened. A moving average averages past closes. RSI compares the size of recent gains and losses. MACD is a difference between two moving averages. They summarise history.</p>
+      <p>They respond <b>after</b> price moves. That is the point — and the limitation. A moving-average crossover happens after price has already moved. "Overbought" can stay overbought while price keeps rising.</p>
+      <p><b>What price gives you instead:</b> the level, the reaction, the candle action, and the context. That is the whole language of this course.</p>
+      <p class="tiny">Excerpt from the course workbook. The course is educational only and is not financial advice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="get">
+  <div class="wrap price-wrap">
+    <div class="price-card">
+      <div class="eyebrow">The New York Open · $1 course</div>
+      <div class="amount">$1 <span>one-time</span></div>
+      <p>Everything in one place. No subscription, no upsell, no signal group.</p>
+      <ul class="ticks">
+        <li>8 lessons + Start Here — the complete workbook</li>
+        <li>Original candle, level and setup diagrams</li>
+        <li>Quick checks, drills &amp; a printable session journal</li>
+        <li>Mobile-friendly HTML + printable PDF</li>
+        <li>Progress tracker saved on your device</li>
+      </ul>
+      <a class="btn btn-gold" id="buy-btn" href="https://3827973628091.gumroad.com/l/new-york-open" target="_blank" rel="noopener">Get the course — $1 →</a>
+      <p class="after">Checkout is handled by Gumroad. After purchase you'll get the course files to download. <span id="checkout-note"></span></p>
+      <p class="after">Educational only · not financial advice · trading involves substantial risk of loss · 18+ · no results are promised.</p>
+    </div>
+    <div class="price-side">
+      <div class="kicker">Why $1?</div>
+      <h3>A dollar to see if I can teach you.</h3>
+      <p>Because a lot of people say "Shannon, can you teach me how to trade?" — and I'd rather you spend a dollar and find out than wonder. If the course helps you, use it, share it with someone who needs it, and come back ready to learn more.</p>
+      <p>And if you read it and it's not for you? You're out a dollar.</p>
+      <div class="card" style="margin-top:16px">
+        <h3>What you need</h3>
+        <p>No special software. No paid tools. Open any charting platform where you can mark levels, pull up your market, and follow the workbook. The strategy is taught on index futures in New York hours (10–11 a.m. ET).</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>A note on honesty</h3>
+        <p>I'm not going to show you fake screenshots, promised returns, or a "win rate". You are learning a method: how I read price. What you do with it — and how much work you put in — is up to you. Trading involves risk and losses happen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Questions</div>
+      <h2>Before you buy</h2>
+    </div>
+    <div style="margin-top:18px">
+      <details class="faq" open><summary>Is this financial advice? Do you tell me what to buy?</summary><div class="a"><p>No. This is education only — not financial, investment, trading, tax or legal advice. Nothing in the course is a recommendation to buy or sell any instrument. It does not include signals, alerts, managed accounts or personalised advice. You learn how to read a chart; any decision you make is your own.</p></div></details>
+      <details class="faq"><summary>I've never traded before. Is this too advanced?</summary><div class="a"><p>No. Lesson 01 explains trading basics — the markets, the words, what moves price — before anything else. If you already trade, you can skip ahead to the price-action lessons.</p></div></details>
+      <details class="faq"><summary>What markets is the strategy for?</summary><div class="a"><p>The New York Open strategy is explained on index futures — like the E-mini or Micro E-mini — traded in New York time. The core principles (price action, support and resistance, Japanese candlesticks) are universal across markets. If you trade another market or session, the same logic applies: mark levels before the session and wait for price to reach them.</p></div></details>
+      <details class="faq"><summary>Do I need indicators or paid software?</summary><div class="a"><p>No. You don't need any indicators — the whole method is taught without them. You need any charting platform where you can mark levels and watch the 10–11 a.m. New York window.</p></div></details>
+      <details class="faq"><summary>How is the course delivered?</summary><div class="a"><p>It's a digital download through Gumroad: a standalone, mobile-friendly HTML workbook you can read on your phone or print/save as a PDF. Your progress checkmarks are saved on your device; nothing is uploaded.</p></div></details>
+      <details class="faq"><summary>Will I make money?</summary><div class="a"><p>No promises. Trading involves substantial risk of loss and most people who try it lose money. This course is a framework for learning a method — not a guarantee of results. Never trade with money you can't afford to lose.</p></div></details>
+      <details class="faq"><summary>Is this a signal group or a subscription?</summary><div class="a"><p>No. It's a one-time $1 course. There are no signals, no subscriptions, no upsells.</p></div></details>
+      <details class="faq"><summary>Questions or a problem with your download?</summary><div class="a"><p>Email <a href="mailto:admin@taylordsolutions.org">admin@taylordsolutions.org</a> with your Gumroad receipt and we'll help.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISCLOSURE ============ -->
+<section id="disclaimer">
+  <div class="wrap">
+    <div class="disclosure">
+      <h3>Important risk disclosure</h3>
+      <p><strong>Education only.</strong> This course is for educational purposes only. It is not financial, investment, trading, tax or legal advice, and it is not a recommendation, solicitation or offer to buy or sell any stock, option, futures contract, forex pair or other instrument. Nothing here is personalised advice.</p>
+      <p><strong>Trading involves substantial risk of loss</strong> and is not suitable for everyone. Futures, options, Forex and other leveraged products can lose money quickly, and losses can exceed deposits. Never trade with money you cannot afford to lose. Past performance does not guarantee future results.</p>
+      <p><strong>All examples are hypothetical.</strong> Charts, setups and examples are illustrations — not real trades, not live results, and not predictions. No earnings, profits or outcomes are promised or implied. This course does not provide trade signals, managed accounts or personalised recommendations. 18+ only. Consult a qualified professional before making any financial decision.</p>
+      <p>Not affiliated with any exchange, tournament or event. The New York Open course is not connected with the NYSE, CME Group, any futures exchange, or any tennis or chess event of a similar name.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">The New York Open</div>
+    <p>A price-action trading course by Shannon Taylor. Support and resistance · Japanese candlesticks · the 10–11 a.m. New York window. No indicators.</p>
+    <p>Contact: <a href="mailto:admin@taylordsolutions.org">admin@taylordsolutions.org</a></p>
+    <p class="fine">© 2026 Shannon Taylor Daniels. All rights reserved. Educational purposes only — not financial, investment, trading, tax or legal advice. Trading involves substantial risk of loss. All charts are hypothetical illustrations; no results are promised. Not affiliated with any exchange, tournament or event. 18+ only.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  // Silent status note: if the Gumroad product is not yet published, tell the truth on the page.
+  // (No fetch / no network / no tracking: a plain note.)
+  var note = document.getElementById('checkout-note');
+  if (note) note.textContent = 'If Gumroad says the product is not yet for sale, the store is still finishing payout setup — email admin@taylordsolutions.org and we will let you know the moment it opens.';
+})();
+</script>
+</body>
+</html>
