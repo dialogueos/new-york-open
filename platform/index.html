@@ -189,6 +189,47 @@
   footer.appfoot{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:var(--muted)}
   footer.appfoot a{color:#7c6a48}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#10151d;color:#f4ecd9;border:1px solid #2a3444;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;z-index:200;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+
+  .notebox{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;padding:10px 11px;font:inherit;font-size:14px;background:#fffdf8;color:var(--ink);resize:vertical;margin-top:4px;line-height:1.5}
+  .prac-grid{display:grid;gap:10px;margin-top:12px}
+  @media(min-width:760px){.prac-grid{grid-template-columns:1fr 1fr}}
+  .prac-card{display:block;text-decoration:none;background:rgba(255,251,242,.9);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(39,31,16,.05)}
+  .prac-card:hover{border-color:#bda87d}
+  .prac-card .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+  .prac-card h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:4px 0 4px}
+  .prac-card p{font-size:13.5px;color:var(--muted);margin:0}
+  .prac-card .go{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:#6c5520}
+  .ws-box{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fffdf8;margin:8px 0}
+  .ws-box h4{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6a5522}
+  .ws-line{border-bottom:1px dashed #b7a884;height:22px;margin:6px 0}
+  .ws-table{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0;table-layout:fixed}
+  .ws-table th,.ws-table td{border:1px solid #cbbd9f;padding:6px 6px;text-align:left;vertical-align:top;height:30px}
+  .ws-table th{background:#efe5cf;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#5e4a1f;height:auto}
+  .check-lite{list-style:none;padding:0;margin:4px 0 0}
+  .check-lite li{font-size:13.5px;padding-left:22px;position:relative;margin-bottom:5px}
+  .check-lite li:before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;border:1.5px solid #b6a887;border-radius:4px;background:#fff}
+  .prac-pill{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:#efe2c4;border:1px solid #d9c48f;color:#74571c;margin-left:5px}
+  .prac-pill.done{background:#dff1e8;border-color:#b5dcc9;color:#1d664b}
+  .chart-box{background:#0b0f15;border:1px solid var(--darkline);border-radius:16px;overflow:hidden;margin:10px 0}
+  .chart-box svg{display:block;width:100%;height:auto}
+  .chart-box .cc{font-family:var(--mono);font-size:10px;color:#8e9aa8;padding:8px 11px;border-top:1px solid var(--darkline)}
+  .hidden{display:none!important}
+  .jentry{background:rgba(255,251,242,.88);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+  .jentry .jh{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .jentry p{font-size:13.5px;margin:5px 0 0;color:#333f4c}
+  .jentry .del{background:transparent;border:1px solid #c9b792;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;color:#6b5530}
+  .fieldrow{display:grid;gap:9px}
+  @media(min-width:640px){.fieldrow.two{grid-template-columns:1fr 1fr}}
+  .fld{display:block;margin-bottom:9px}
+  .fld span{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:4px}
+  .fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;background:#fffdf8;color:var(--ink);min-width:0}
+  .fld textarea{min-height:60px;resize:vertical}
+  @media print{
+    header.appbar, .no-print, footer.appfoot, .backlink{display:none!important}
+    body{background:#fff}
+    main.app{padding:0;max-width:none}
+    .card,.prac-card,.ws-box,.jentry{box-shadow:none}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -202,9 +243,8 @@
   'use strict';
 
   /* ============ CONFIG ============ */
+  var DIRECTOR = /[?&]director=1/.test(location.search); /* director mode adds Studio tab + inline Loom-link previews */
   var CONFIG = {
-    oneTimeUrl: 'https://3827973628091.gumroad.com/l/new-york-open',
-    monthlyUrl: 'https://3827973628091.gumroad.com/l/new-york-open-member',
     supportEmail: 'admin@taylordsolutions.org',
     /* Loom walkthrough links - paste the share URL for each lesson here once recorded.
        Example: start: 'https://www.loom.com/share/xxxxxxxx'.
@@ -212,7 +252,8 @@
     videoLinks: {
       start: '', basics: '', 'micro-macro': '', indicators: '',
       candlesticks: '', levels: '', nyo: '', risk: '', practice: ''
-    }
+    },
+    conceptLinks: { 'concept-01': '' }
   };
 
   /* ============ LESSON DATA ============ */
@@ -229,13 +270,13 @@
     { id:'indicators', n:'03', title:'Why Indicators Lag', tag:'Focus', blurb:'What indicators really are - and the four things to watch instead.', videoTitle:'Why indicators lag price - what I look at instead', videoLen:'3-5 min', videoStatus:'Script ready - record with Loom',
       covers:['What an indicator is built from','Why it responds after price moves','Level, reaction, candle action, context'],
       takeaways:['Every indicator is calculated from price that already happened.','They respond after price moves - they don\'t lead.','Watch instead: level, reaction, candle action, context.','No indicators on the chart for this course.'] },
-    { id:'candlesticks', n:'04', title:'Japanese Candlesticks', tag:'Reading price I', blurb:'What one candle tells you - and how to read it at a level.', videoTitle:'Reading a candle at a level', videoLen:'5-7 min', videoStatus:'Script ready - record with Loom',
+    { id:'candlesticks', n:'04', title:'Japanese Candlesticks', tag:'Reading price I', blurb:'What one candle tells you - and how to read it at a level.', videoTitle:'Reading a candle at a level', videoLen:'up to 5 min', videoStatus:'Script ready - record with Loom',
       covers:['Open, high, low, close, body, wicks','Rejection wicks, engulfing, doji, strong close','Why location matters more than the shape'],
       takeaways:['A candle shows open, high, low and close for one slice of time.','Wicks show where price was rejected; bodies show who was in control.','Rejection wick, engulfing, doji, strong close - read them in plain words.','The candle tells you what happened; the level tells you if it matters.'] },
-    { id:'levels', n:'05', title:'Support & Resistance', tag:'Reading price II', blurb:'Mark three to five clean levels before the open - the same way every day.', videoTitle:'How I mark my levels before the open', videoLen:'5-7 min', videoStatus:'Script ready - record with Loom',
+    { id:'levels', n:'05', title:'Support & Resistance', tag:'Reading price II', blurb:'Mark three to five clean levels before the open - the same way every day.', videoTitle:'How I mark my levels before the open', videoLen:'up to 5 min', videoStatus:'Script ready - record with Loom',
       covers:['Support and resistance as zones','The five-step marking routine','Role reversal and the retest'],
       takeaways:['Support and resistance are zones where traders remember prices.','Mark 3-5 clean levels before the session - daily swings, prior day\'s high/low/close, overnight high/low.','Draw zones, not laser lines; don\'t move levels to fit the trade.','A level tells you where to pay attention - not what will happen.'] },
-    { id:'nyo', n:'06', title:'The New York Open Strategy', tag:'The strategy', blurb:'The five steps, the 10-11 window, reversal or continuation, risk defined.', videoTitle:'The 10-11 window: the whole strategy on one chart', videoLen:'6-9 min', videoStatus:'Script ready - record with Loom',
+    { id:'nyo', n:'06', title:'The New York Open Strategy', tag:'The strategy', blurb:'The five steps, the 10-11 window, reversal or continuation, risk defined.', videoTitle:'The 10-11 window: the whole strategy on one chart', videoLen:'up to 5 min (2 parts)', videoStatus:'Script ready - record with Loom',
       covers:['Before the open: see what happened','10:00-11:00 a.m. ET: price reaches a marked level','Candle action: reversal or continuation - then risk defined'],
       takeaways:['Before the open: see what happened; mark your 3-5 levels.','10:00-11:00 a.m. ET: wait for price to reach a marked level.','Read the candle action: reversal or continuation.','Act only with risk defined: entry, invalidation, target. No level, no trade. No confirmation, no trade. No plan, no trade.'] },
     { id:'risk', n:'07', title:'Risk, Psychology & Routine', tag:'Survival', blurb:'Three rules that outrank any setup, thinking in R, and the daily routine.', videoTitle:'My daily routine and risk rules', videoLen:'4-6 min', videoStatus:'Script ready - record with Loom',
@@ -258,21 +299,28 @@
   function videoLinks(){ var local=read(VIDEO_KEY, {}); var out={}; LESSONS.forEach(function(l){ out[l.id] = local[l.id] || CONFIG.videoLinks[l.id] || ''; }); return out; }
   function doneCount(){ var p=progress(); return LESSONS.filter(function(l){ return !!p[l.id]; }).length; }
   function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2600); }
+  var NOTE_KEY='nyoPlatformNotes_v1', PRACTICE_KEY='nyoPlatformPractice_v1';
+  function notesFor(){ var u=getUser(); if(!u) return {}; var all=read(NOTE_KEY, {}); return all[u.email] || {}; }
+  function saveNotesFor(obj){ var u=getUser(); if(!u) return; var all=read(NOTE_KEY, {}); all[u.email]=obj; write(NOTE_KEY, all); }
+  function practiceFor(){ var u=getUser(); if(!u) return {}; var all=read(PRACTICE_KEY, {}); return all[u.email] || {}; }
+  function savePracticeFor(obj){ var u=getUser(); if(!u) return; var all=read(PRACTICE_KEY, {}); all[u.email]=obj; write(PRACTICE_KEY, all); }
+  function conceptLinks(){ var local=read(VIDEO_KEY, {}); var out={}; Object.keys(CONFIG.conceptLinks).forEach(function(k){ out[k]=local[k]||CONFIG.conceptLinks[k]||''; }); return out; }
 
   /* ============ SMALL SHARED MARKUP ============ */
   function markSvg(){ return '<svg class="ab-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1017" stroke="#2c3746"/><line x1="12" y1="46" x2="52" y2="46" stroke="#5d6a78" stroke-width="2" stroke-dasharray="3 3"/><line x1="12" y1="24" x2="52" y2="24" stroke="#c99b43" stroke-width="2"/><line x1="21" y1="29" x2="21" y2="44" stroke="#4fbf92" stroke-width="3"/><rect x="17" y="33" width="8" height="8" rx="1.5" fill="#4fbf92"/><line x1="32" y1="18" x2="32" y2="36" stroke="#e3bd6d" stroke-width="3"/><rect x="28" y="22" width="8" height="10" rx="1.5" fill="#e3bd6d"/><line x1="43" y1="28" x2="43" y2="52" stroke="#e07a6b" stroke-width="3"/><rect x="39" y="34" width="8" height="12" rx="1.5" fill="#e07a6b"/></svg>'; }
 
   function appbar(view){
     var u = getUser();
-    var tabs = [['home','Library','#/home'],['workbook','Workbook','#/workbook'],['plan','Membership','#/plan']];
-    var tabsHtml = tabs.map(function(t){ return '<a href="'+t[2]+'" class="'+(view===t[0]?'active':'')+'">'+t[1]+'</a>'; }).join('') + '<a href="#/studio" class="'+(view==='studio'?'active':'')+'">Studio</a>';
+    var tabs = [['home','Library','#/home'],['practice','Practice','#/practice'],['workbook','Workbook','#/workbook'],['plan','Access','#/plan']];
+    var tabsHtml = tabs.map(function(t){ return '<a href="'+t[2]+'" class="'+(view===t[0]?'active':'')+'">'+t[1]+'</a>'; }).join('');
+    if (DIRECTOR) tabsHtml += '<a href="#/studio" class="'+(view==='studio'?'active':'')+'">Studio</a>';
     var initial = (u && u.name ? u.name.trim().charAt(0) : (u && u.email ? u.email.charAt(0) : 'M')).toUpperCase();
     return '<header class="appbar"><div class="appbar-in"><a class="ab-brand" href="#/home">'+markSvg()+'<span><span class="ab-name">The New York Open</span><br><span class="ab-sub">Member platform</span></span></a><div class="ab-user"><span class="avatar" aria-hidden="true">'+esc(initial)+'</span><button type="button" class="ab-signout" data-action="signout">Sign out</button></div></div><nav class="apptabs" aria-label="Member platform">'+tabsHtml+'</nav></header>';
   }
 
   /* ============ VIEWS ============ */
   function viewGate(){
-    return '<div class="gate"><div class="wrap gate-grid"><div><div class="eyebrow">The New York Open &middot; Member platform</div><h1>Your library.<br><em>Your progress.</em></h1><p class="lede">Sign in to go through <b>The New York Open</b> - the <b>$1</b> price-action course by Shannon Taylor. Track your lessons, open your workbook, and watch the <b>Loom walkthroughs</b> as they are released. Price action is the lens I use - reading price itself, the input every indicator is built from - and watching price in the moment. So simple a beginner can follow.</p><div class="gate-facts"><span class="gate-fact">8 lessons + Start Here</span><span class="gate-fact">$1 one-time course</span><span class="gate-fact">$1/month member access</span><span class="gate-fact">Education only</span><span class="gate-fact">So simple a beginner can follow</span></div></div><div><div class="signin-card"><div style="background:#2a2114;border:1px solid #5c4a2a;color:#f3e4c4;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;margin-bottom:12px">PREVIEW - demo only. Do not enter a real email. Sign-in and progress stay in this browser; nothing is uploaded or verified.</div><div class="eyebrow" style="color:#e6bd6c">Preview sign-in</div><h2>Welcome back.</h2><p>Enter a sample email to continue. No password needed in this preview.</p><form id="signin-form" autocomplete="on"><label class="field"><span>Email</span><input id="si-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label><label class="field"><span>First name (optional - for your greeting)</span><input id="si-name" name="name" type="text" autocomplete="given-name" placeholder="Shannon"></label><button class="btn btn-gold" type="submit">Continue to my library &rarr;</button></form><button type="button" class="ghost-btn" data-action="preview-signin">Just preview it - sign in as a sample member</button><p class="signin-note">Preview build: your sign-in and progress stay in this browser only. Real member accounts and billing connect next. On iPhone or Android? Add this page to your Home Screen - Apple / Microsoft sign-in is planned.</p><div class="signin-links"><span>New here?</span><a href="'+CONFIG.oneTimeUrl+'" target="_blank" rel="noopener">Get the course - $1</a><a href="'+CONFIG.monthlyUrl+'" target="_blank" rel="noopener">Member access - $1/month</a></div></div></div></div><p class="small" style="text-align:center;color:#7f8a98;margin-top:22px">Education only &middot; not financial advice &middot; trading involves substantial risk of loss &middot; 18+</p></div>';
+    return '<div class="gate"><div class="wrap gate-grid"><div><div class="eyebrow">The New York Open &middot; Member platform</div><h1>Your library.<br><em>Your progress.</em></h1><p class="lede">Open <b>The New York Open</b> - a <b>free</b> price-action course by Shannon Taylor. Track your lessons, open your workbook, and watch the <b>Loom walkthroughs</b> as they are released. Price action is the lens I use - reading price itself, the input every indicator is built from - and watching price in the moment. So simple a beginner can follow.</p><div class="gate-facts"><span class="gate-fact">8 lessons + Start Here</span><span class="gate-fact">Free workbook</span><span class="gate-fact">Free member library preview</span><span class="gate-fact">Education only</span><span class="gate-fact">So simple a beginner can follow</span></div></div><div><div class="signin-card"><div style="background:#2a2114;border:1px solid #5c4a2a;color:#f3e4c4;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;margin-bottom:12px">PREVIEW - demo only. Do not enter a real email. Sign-in and progress stay in this browser; nothing is uploaded or verified.</div><div class="eyebrow" style="color:#e6bd6c">Preview sign-in</div><h2>Welcome back.</h2><p>Enter a sample email to continue. No password needed in this preview.</p><form id="signin-form" autocomplete="on"><label class="field"><span>Email</span><input id="si-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label><label class="field"><span>First name (optional - for your greeting)</span><input id="si-name" name="name" type="text" autocomplete="given-name" placeholder="Shannon"></label><button class="btn btn-gold" type="submit">Continue to my library &rarr;</button></form><button type="button" class="ghost-btn" data-action="preview-signin">Open the library - no sign-up needed</button><p class="signin-note">Preview build: your sign-in and progress stay in this browser only. Real member accounts connect later. On iPhone or Android? Add this page to your Home Screen - Apple / Microsoft sign-in is planned.</p><div class="signin-links"><span>Free course.</span><span>No payment, no subscription, no upsell.</span></div></div></div></div><p class="small" style="text-align:center;color:#7f8a98;margin-top:22px">Education only &middot; not financial advice &middot; trading involves substantial risk of loss &middot; 18+</p></div>';
   }
 
   function viewHome(){
@@ -285,19 +333,29 @@
       var isDone = !!p[l.id];
       return '<a class="lesson-row'+(isDone?' done':'')+'" href="#/lesson/'+l.id+'"><span class="lnum">'+l.n+'</span><span><h3>'+esc(l.title)+(isDone?' <span class="pill done">Done</span>':'')+'</h3><p>'+esc(l.blurb)+'</p></span><span class="chev" aria-hidden="true">&rsaquo;</span></a>';
     }).join('');
+    var vids = videoLinks();
+    var vcount = Object.keys(vids).filter(function(k){ return !!vids[k]; }).length;
+    var prac = practiceFor();
+    var pracHtml = '<div class="sec-title"><h2>Practice</h2><span>This week</span></div><div class="prac-grid">'+
+      '<a class="prac-card" href="#/practice/worksheet-01"><span class="pn">Worksheet 01</span><h3>Pre-market prep</h3><p>Print it. Fill it before the open: macro read, 3-5 levels, evidence, invalidation.</p><span class="go">Open worksheet &rarr;</span></a>'+
+      '<a class="prac-card" href="#/practice/drill-01"><span class="pn">Drill 01'+(prac.drills && prac.drills['drill-01']?' <span class="prac-pill done">Done</span>':'')+'</span><h3>Mark your levels</h3><p>A synthetic chart, a 5-step rubric and an explanation you reveal after you try.</p><span class="go">Start drill &rarr;</span></a>'+
+      '<a class="prac-card" href="#/practice/concept-01"><span class="pn">One Concept #01'+(prac.concepts && prac.concepts['concept-01']?' <span class="prac-pill done">Done</span>':'')+'</span><h3>Location before pattern</h3><p>A 3-4 minute mini-lesson and a one-minute drill. Loom walkthrough planned.</p><span class="go">Open concept &rarr;</span></a>'+
+      '<a class="prac-card" href="#/practice/journal"><span class="pn">Journal</span><h3>Session journal</h3><p>Log date, mode, candle read, rule grade and one adjustment. Saved on this device.</p><span class="go">Open journal &rarr;</span></a>'+
+      '</div>';
     return appbar('home')+'<main class="app wrap" id="app">'+
       '<div class="page-head"><div><div class="eyebrow">Preview library</div><h1>Welcome back'+(u && u.name ? ', '+esc(u.name.split(' ')[0]) : '')+'.</h1><p class="sub">The New York Open - read the chart, not the indicators.</p></div><a class="btn btn-dark" href="'+(next?'#/lesson/'+next.id:'#/home')+'">'+(done? 'Continue learning &rarr;' : 'Start Lesson 00 &rarr;')+'</a></div>'+
       '<div class="card dark progress-card"><div><div class="eyebrow" style="color:#e6bd6c">Course progress</div><div class="progress-num">'+done+'<span> / '+LESSONS.length+' lessons complete</span></div><div class="pbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div><p>'+(done===0?'Start with Start Here - it takes two minutes and sets the rules.':(done<LESSONS.length?'Keep going. '+(LESSONS.length-done)+' lesson'+(LESSONS.length-done===1?'':'s')+' left.':'You finished the course. Now do the reps - practice sessions and journal.') )+'</p></div><div><h2>'+esc(next.title)+'</h2><p>'+(done? 'Next up: '+esc(next.tag)+' &middot; '+esc(next.blurb) : 'Begin with the orientation lesson: '+esc(next.blurb))+'</p><a class="btn btn-gold" href="#/lesson/'+next.id+'">'+(done?'Revisit: ':'Open: ')+esc(next.title)+' &rarr;</a></div></div>'+
-      '<div class="stat-row"><div class="stat"><b>'+LESSONS.length+'</b><span>Lessons</span></div><div class="stat"><b>'+Object.keys(videoLinks()).filter(function(k){return !!videoLinks()[k];}).length+' / '+LESSONS.length+'</b><span>Loom videos live</span></div><div class="stat"><b>$1<span style="font-size:13px;font-weight:600;color:var(--muted)"> /month</span></b><span>Member access</span></div></div>'+
+      '<div class="stat-row"><div class="stat"><b>'+LESSONS.length+'</b><span>Lessons</span></div><div class="stat"><b>'+vcount+' / '+LESSONS.length+'</b><span>Loom videos live</span></div><div class="stat"><b>Free</b><span>No paywall</span></div></div>'+
+      pracHtml+
       '<div class="sec-title"><h2>Lessons</h2><span>'+done+' / '+LESSONS.length+' complete</span></div>'+
       '<div class="lesson-list">'+rows+'</div>'+
-      '<div class="banner"><div class="eyebrow">Coming next</div><h3>Loom walkthroughs are coming next.</h3><p>Shannon will record a short video walkthrough for every lesson - how he actually reads the chart. The slots are ready; they will appear in each lesson as they land. Price action is the lens I use: reading price itself and watching price in the moment. <a href="#/studio">Director preview &rarr;</a></p></div>'+
+      '<div class="banner"><div class="eyebrow">Coming next</div><h3>Loom walkthroughs are coming next.</h3><p>Shannon will record a short video walkthrough for every lesson - how he actually reads the chart. The slots are ready; they will appear in each lesson as they land. Price action is the lens I use: reading price itself and watching price in the moment.'+(DIRECTOR?' <a href="#/studio">Director preview &rarr;</a>':'')+'</p></div>'+
       '<footer class="appfoot">Education only &middot; not financial, investment, trading, tax or legal advice &middot; Trading involves substantial risk of loss &middot; 18+ only &middot; No signals, no managed accounts, no results promised. Preview page: no analytics, cookies or external scripts; sign-in and progress stay in this browser only. <a href="mailto:'+CONFIG.supportEmail+'">'+CONFIG.supportEmail+'</a></footer>'+
       '</main>';
   }
 
   function viewLesson(id){
-    var idx = -1; for (var i=0;i<LESSONS.length;i++){ if (LESSONS[i].id===id){ idx=i; break; } }
+    var idx = -1; for (var i2=0;i2<LESSONS.length;i2++){ if (LESSONS[i2].id===id){ idx=i2; break; } }
     if (idx<0) return viewHome();
     var l = LESSONS[idx]; var u=getUser(); var p=progress(); var isDone=!!p[l.id];
     var vids = videoLinks(); var link = vids[l.id] || '';
@@ -306,18 +364,20 @@
       videoHtml = '<div class="video-ready"><div><div class="eyebrow" style="color:#e6bd6c">Loom walkthrough</div><p class="t">'+esc(l.videoTitle)+'</p><p>'+esc(l.videoLen)+' &middot; Education only - not financial advice</p></div><a class="btn btn-gold" href="'+esc(link)+'" target="_blank" rel="noopener">Watch the walkthrough &rarr;</a></div>';
     } else {
       videoHtml = '<div class="video-placeholder"><div class="play-ring" aria-hidden="true">&#9654;</div><div class="vp-eyebrow">Loom walkthrough &middot; '+esc(l.videoLen)+' &middot; coming soon</div><h3>'+esc(l.videoTitle)+'</h3><p>The script is written and the slot is ready. Shannon will record this walkthrough with Loom - it will appear here.</p></div>'+
-        '<details class="dirbox"><summary>Director preview - paste a Loom link to test it here</summary><form data-form="setvideo" data-lesson="'+l.id+'"><input type="url" name="link" placeholder="https://www.loom.com/share/..." aria-label="Loom share link for this lesson" value="'+esc((read(VIDEO_KEY,{})[l.id])||'')+'"><button type="submit">Preview link</button><div class="msg">Saved on this device only. Send the final links to the Chief of Staff to publish for everyone.</div></form></details>';
+        ((DIRECTOR) ? '<details class="dirbox"><summary>Director preview - paste a Loom link to test it here</summary><form data-form="setvideo" data-lesson="'+l.id+'"><input type="url" name="link" placeholder="https://www.loom.com/share/..." aria-label="Loom share link for this lesson" value="'+esc((read(VIDEO_KEY,{})[l.id])||'')+'"><button type="submit">Preview link</button><div class="msg">Saved on this device only. Send the final links to the Chief of Staff to publish for everyone.</div></form></details>' : '');
     }
     var covers = l.covers.map(function(c,i){ return '<li><b>0'+(i+1)+'</b> '+esc(c)+'</li>'; }).join('');
     var tasks = l.takeaways.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('');
     var prev = idx>0 ? '<a href="#/lesson/'+LESSONS[idx-1].id+'">&larr; '+esc(LESSONS[idx-1].title)+'</a>' : '<span class="disabled">&larr; Start of course</span>';
     var next = idx<LESSONS.length-1 ? '<a href="#/lesson/'+LESSONS[idx+1].id+'">'+esc(LESSONS[idx+1].title)+' &rarr;</a>' : '<a href="#/home">Back to library &rarr;</a>';
+    var myNotes = notesFor()[l.id] || '';
     return appbar('home')+'<main class="app wrap" id="app">'+
       '<a class="backlink" href="#/home">&larr; All lessons</a>'+
       '<div class="lv-head"><div class="kicker">Lesson '+esc(l.n)+' &middot; '+esc(l.tag)+'</div><h1>'+esc(l.title)+'</h1><p class="lead">'+esc(l.blurb)+'</p></div>'+
       '<div class="video-slot">'+videoHtml+'<div class="video-caption">Illustrations are hypothetical - not real trades, not predictions. Education only.</div></div>'+
       '<div class="lv-grid"><div class="card"><h3>What this walkthrough covers</h3><ul class="covers">'+covers+'</ul></div><div class="card"><h3>Key takeaways</h3><ul class="takeaways">'+tasks+'</ul></div></div>'+
-      '<div class="card" style="margin-top:12px"><h3>In your workbook</h3><p class="small muted" style="margin:0">The full text, diagrams, drills and journal for this lesson live in your $1 course workbook (HTML + printable PDF). Keep it open alongside the walkthrough.</p></div>'+
+      '<div class="card" style="margin-top:12px"><h3>My notes</h3><p class="small muted">Saved on this device only - not visible to other members. Do not enter account numbers, balances or passwords.</p><textarea class="notebox" data-note-lesson="'+l.id+'" aria-label="Notes for '+esc(l.title)+'" placeholder="What did you see? What would you look for next time?">'+esc(myNotes)+'</textarea><div class="small muted" id="note-status" style="margin-top:5px">Saved on this device only.</div></div>'+
+      '<div class="card" style="margin-top:12px"><h3>In your workbook</h3><p class="small muted" style="margin:0">The full text, diagrams, drills and journal for this lesson live in your free course workbook (HTML + printable PDF). Keep it open alongside the walkthrough.</p></div>'+
       '<div class="lv-actions"><button type="button" class="done-btn'+(isDone?' is-done':'')+'" data-action="toggle-done" data-lesson="'+l.id+'" aria-pressed="'+(isDone?'true':'false')+'">'+(isDone?'&#10003; Lesson complete':'Mark lesson complete')+'</button><span class="small muted">'+ (isDone ? 'Nice. Progress saved.' : 'Progress saves in this browser.') +'</span></div>'+
       '<div class="pager">'+prev+next+'</div>'+
       '</main>';
@@ -329,23 +389,23 @@
       return '<a class="chapter" href="#/lesson/'+l.id+'"><span class="cn">'+l.n+'</span><span><h3>'+esc(l.title)+(p[l.id]?' <span class="pill done">Done</span>':'')+'</h3><p>'+esc(l.blurb)+'</p></span></a>';
     }).join('');
     return appbar('workbook')+'<main class="app wrap" id="app">'+
-      '<div class="page-head"><div><div class="eyebrow">Your workbook</div><h1>The pamphlet.</h1><p class="sub">The New York Open - the $1 course workbook. Eight lessons + Start Here, original diagrams, drills, journal and glossary.</p></div></div>'+
-      '<div class="card dark"><div class="eyebrow" style="color:#e6bd6c">What you bought for $1</div><h2 style="font-size:26px">Read it. Mark it up. Do the drills.</h2><p class="muted">Your workbook is the full text: HTML for your phone and a printable PDF. Use the chapters below to jump to the matching lesson in the platform; use the workbook pages for the detail and the drills.</p><a class="btn btn-gold" href="'+CONFIG.oneTimeUrl+'" target="_blank" rel="noopener">Course page - $1</a></div>'+
+      '<div class="page-head"><div><div class="eyebrow">Your workbook</div><h1>The pamphlet.</h1><p class="sub">The New York Open - the free course workbook. Eight lessons + Start Here, original diagrams, drills, journal and glossary.</p></div></div>'+
+      '<div class="card dark"><div class="eyebrow" style="color:#e6bd6c">Free workbook</div><h2 style="font-size:26px">Read it. Mark it up. Do the drills.</h2><p class="muted">Your workbook is the full text: HTML for your phone and a printable PDF. This tab is your chapter index - jump to the matching lesson in the platform, then open the workbook pages for the detail and the drills.</p><a class="btn btn-gold" href="../course/The_New_York_Open_Course.html" target="_blank" rel="noopener">Open the workbook (HTML) &rarr;</a></div>'+
       '<div class="chapters">'+chapters+'</div>'+
       '<div class="note-box"><b>Note:</b> Education only - not financial, investment, trading, tax or legal advice. Trading involves substantial risk of loss. All charts are hypothetical illustrations. No results are promised. 18+ only.</div>'+
       '</main>';
   }
 
   function viewPlan(){
-    var p=progress(); var done=doneCount();
+    var done=doneCount();
     return appbar('plan')+'<main class="app wrap" id="app">'+
-      '<div class="page-head"><div><div class="eyebrow">Membership</div><h1>Two ways in.</h1><p class="sub">The course is $1 one-time. Keep going over the material for $1 a month.</p></div></div>'+
+      '<div class="page-head"><div><div class="eyebrow">Access</div><h1>Free. No catch.</h1><p class="sub">The workbook and the member library preview are free. No payment, no subscription, no upsell.</p></div></div>'+
       '<div class="plan-grid">'+
-        '<div class="plan-card dark"><div class="eyebrow" style="color:#e6bd6c">The course</div><div class="price">$1 <span>one-time</span></div><p class="muted">Own the course: the complete workbook (mobile HTML + printable PDF). Yours to keep.</p><ul><li>8 lessons + Start Here</li><li>Original diagrams, drills &amp; journal</li><li>Mobile HTML + printable PDF</li></ul><a class="btn btn-gold" href="'+CONFIG.oneTimeUrl+'" target="_blank" rel="noopener">Get the course - $1</a><p class="small muted" style="margin-top:9px">Checkout on Gumroad. If it says not yet for sale, the store is finishing payout setup.</p></div>'+
-        '<div class="plan-card"><div class="eyebrow">Member access</div><div class="price" style="color:var(--ink)">$1 <span style="color:var(--muted)">/ month</span></div><p class="muted">Keep going over the material - the member platform (preview), Loom walkthroughs as they are released, and new value as it is added.</p><ul><li>Member platform access &amp; progress</li><li>Loom walkthroughs as they are released</li></ul><a class="btn btn-dark" href="'+CONFIG.monthlyUrl+'" target="_blank" rel="noopener">Start member access - $1/month</a><p class="small muted" style="margin-top:9px"><b>$1/month membership - auto-renews monthly until you cancel.</b> Member access is $1 per month (USD; applicable tax may be added at checkout by Gumroad). Gumroad will charge $1 each month on your billing date until you cancel. Cancel at any time from your Gumroad receipt or Gumroad Library (Manage membership &rarr; Cancel membership). Cancelling stops future charges; access continues until the end of the billing period you paid for. Cancellation does not automatically issue a refund. The $1 course purchase is separate and one-time. 18+ only. Contact: admin@taylordsolutions.org.</p></div>'+
+        '<div class="plan-card dark"><div class="eyebrow" style="color:#e6bd6c">The course workbook</div><div class="price">Free <span>yours to keep</span></div><p class="muted">The complete workbook - read it on your phone, print it or save it as a PDF.</p><ul><li>8 lessons + Start Here</li><li>Original diagrams, drills &amp; journal</li><li>Mobile HTML + printable PDF</li></ul><a class="btn btn-gold" href="../course/The_New_York_Open_Course.html" target="_blank" rel="noopener">Open the workbook &rarr;</a><p class="small muted" style="margin-top:9px">Free. No payment or account required.</p></div>'+
+        '<div class="plan-card"><div class="eyebrow">Member library</div><div class="price" style="color:var(--ink)">Free <span style="color:var(--muted)">preview</span></div><p class="muted">Go through the lessons, track progress, use the practice tools and watch the Loom walkthroughs as they are released.</p><ul><li>Lessons, progress &amp; key takeaways</li><li>Practice worksheets, drills &amp; journal</li><li>Loom walkthroughs as they are released</li></ul><a class="btn btn-dark" href="#/home">Open the library &rarr;</a><p class="small muted" style="margin-top:9px">Preview: sign-in, notes and progress stay in this browser only. Real member accounts are a later step.</p></div>'+
       '</div>'+
       '<div class="card" style="margin-top:14px"><h3>Your progress on this device</h3><p class="small muted" style="margin-bottom:6px">'+done+' of '+LESSONS.length+' lessons marked complete. Progress is stored in this browser only in the preview.</p><div class="pbar" style="background:#e7dcc6;margin:8px 0 0"><i style="width:'+Math.round(done/LESSONS.length*100)+'%;background:linear-gradient(90deg,#c9963e,#e6bd6c)"></i></div></div>'+
-      '<div class="note-box"><b>Important:</b> Education only - not financial, investment, trading, tax or legal advice. No signals, no alerts, no managed accounts, no personalised advice. No earnings or results are promised. Trading involves substantial risk of loss. 18+ only. Billed monthly by Gumroad; cancel at any time from your Gumroad receipt or Library. Cancellation does not automatically issue a refund. Member platform is a preview - real member accounts are being finished.</div>'+
+      '<div class="note-box"><b>Important:</b> Education only - not financial, investment, trading, tax or legal advice. No signals, no alerts, no managed accounts, no personalised advice. No earnings or results are promised. Trading involves substantial risk of loss. 18+ only. This platform is a preview - real member accounts are being finished.</div>'+
       '</main>';
   }
 
@@ -354,10 +414,96 @@
     var rows = LESSONS.map(function(l){
       return '<form class="studio-row" data-form="setvideo" data-lesson="'+l.id+'"><label for="vl-'+l.id+'">'+l.n+' &middot; '+esc(l.title)+'</label><input id="vl-'+l.id+'" type="url" name="link" placeholder="https://www.loom.com/share/..." value="'+esc(links[l.id]||'')+'"><button type="submit">Save preview</button></form>';
     }).join('');
+    var cl = conceptLinks();
+    rows += '<form class="studio-row" data-form="setvideo" data-lesson="concept-01"><label for="vl-concept-01">C1 &middot; One Concept: Location before pattern</label><input id="vl-concept-01" type="url" name="link" placeholder="https://www.loom.com/share/..." value="'+esc(cl['concept-01']||'')+'"><button type="submit">Save preview</button></form>';
     return appbar('studio')+'<main class="app wrap" id="app">'+
       '<div class="page-head"><div><div class="eyebrow">Director preview</div><h1>Loom links.</h1><p class="sub">Paste each Loom share link to preview the lesson video slot on this device. Send the final links to the Chief of Staff to publish them for all members.</p></div></div>'+
       '<div class="card">'+rows+'<p class="small muted" style="margin:8px 0 0">Links entered here are stored only in this browser (localStorage). They do not change the public platform until published by the Chief of Staff.</p></div>'+
       '<div class="note-box"><b>How to record:</b> see <code>LOOM_RECORDING_KIT</code> - every lesson has a script, shot list, target length and compliance note ready.</div>'+
+      '</main>';
+  }
+
+  /* ============ PRACTICE VIEWS ============ */
+  var DRILL_SVG_PLAIN = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synthetic price chart for a level-marking drill"><rect width="640" height="300" fill="#0b0f15"/><g stroke="#1a2230" stroke-width="1"><line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="128" y1="0" x2="128" y2="300"/><line x1="256" y1="0" x2="256" y2="300"/><line x1="384" y1="0" x2="384" y2="300"/><line x1="512" y1="0" x2="512" y2="300"/></g><text x="16" y="22" fill="#6f7c8c" font-family="ui-monospace,Menlo,monospace" font-size="11">SYNTHETIC DAILY CHART - NO TICKER</text><path d="M20 120 L60 160 L100 142 L140 190 L180 170 L220 214 L260 196 L300 168 L340 190 L380 132 L420 156 L460 114 L500 140 L540 96 L580 120 L620 104" fill="none" stroke="#cfd8e2" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+  var DRILL_SVG_ANNOTATED = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Annotated synthetic chart showing a resistance zone and a support zone"><rect width="640" height="300" fill="#0b0f15"/><g stroke="#1a2230" stroke-width="1"><line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="128" y1="0" x2="128" y2="300"/><line x1="256" y1="0" x2="256" y2="300"/><line x1="384" y1="0" x2="384" y2="300"/><line x1="512" y1="0" x2="512" y2="300"/></g><rect x="8" y="92" width="624" height="24" fill="#e07a6b" opacity=".18"/><line x1="8" y1="104" x2="632" y2="104" stroke="#e07a6b" stroke-width="1.8" stroke-dasharray="7 5"/><text x="16" y="84" fill="#e07a6b" font-family="ui-monospace,Menlo,monospace" font-size="11">RESISTANCE ZONE - where sellers stepped in before</text><rect x="8" y="190" width="624" height="24" fill="#4fbf92" opacity=".18"/><line x1="8" y1="202" x2="632" y2="202" stroke="#4fbf92" stroke-width="1.8" stroke-dasharray="7 5"/><text x="16" y="236" fill="#4fbf92" font-family="ui-monospace,Menlo,monospace" font-size="11">SUPPORT ZONE - where buyers stepped in before</text><path d="M20 120 L60 160 L100 142 L140 190 L180 170 L220 214 L260 196 L300 168 L340 190 L380 132 L420 156 L460 114 L500 140 L540 96 L580 120 L620 104" fill="none" stroke="#cfd8e2" stroke-width="2.5" stroke-linejoin="round"/><circle cx="540" cy="96" r="8" fill="none" stroke="#e6bd6c" stroke-width="1.6"/><circle cx="220" cy="214" r="8" fill="none" stroke="#e6bd6c" stroke-width="1.6"/><text x="628" y="290" text-anchor="end" fill="#6f7c8c" font-family="ui-monospace,Menlo,monospace" font-size="10">HYPOTHETICAL - NOT A REAL CHART</text></svg>';
+
+  function viewPractice(){
+    var prac = practiceFor();
+    var jcount = (prac.journal || []).length;
+    return appbar('practice')+'<main class="app wrap" id="app">'+
+      '<div class="page-head"><div><div class="eyebrow">Practice</div><h1>Keep going.</h1><p class="sub">Short drills and a journal that reuse the workbook. Everything is saved on this device only (preview).</p></div></div>'+
+      '<div class="prac-grid">'+
+        '<a class="prac-card" href="#/practice/worksheet-01"><span class="pn">Worksheet 01 &middot; Printable</span><h3>Pre-market prep</h3><p>Macro read, 3-5 levels, evidence, invalidation and a post-session review. Print it and fill it before the open.</p><span class="go">Open worksheet &rarr;</span></a>'+
+        '<a class="prac-card" href="#/practice/drill-01"><span class="pn">Drill 01'+(prac.drills && prac.drills['drill-01']?' <span class="prac-pill done">Done</span>':'')+'</span><h3>Mark your levels</h3><p>A synthetic chart, a five-step rubric, and an explanation you reveal only after you try.</p><span class="go">Start drill &rarr;</span></a>'+
+        '<a class="prac-card" href="#/practice/concept-01"><span class="pn">One Concept #01'+(prac.concepts && prac.concepts['concept-01']?' <span class="prac-pill done">Done</span>':'')+'</span><h3>Location before pattern</h3><p>A 3-4 minute mini-lesson recap and a two-minute drill. Loom walkthrough planned.</p><span class="go">Open concept &rarr;</span></a>'+
+        '<a class="prac-card" href="#/practice/journal"><span class="pn">Journal'+(jcount?' &middot; '+jcount+' entr'+(jcount===1?'y':'ies'):'')+'</span><h3>Session journal</h3><p>Log date, mode, level, candle read, rule grade and one adjustment. Local to this device.</p><span class="go">Open journal &rarr;</span></a>'+
+      '</div>'+
+      '<div class="card" style="margin-top:14px"><h3>Coming this week</h3><p class="small muted" style="margin:0">Next up: new One Concept mini-lessons, more level-marking drills, and the Loom walkthroughs as they are recorded. No signals, no alerts - practice resources only.</p></div>'+
+      '<div class="note-box"><b>Note:</b> Education only - not financial advice. Practice resources are hypothetical illustrations; no results are promised. 18+ only.</div>'+
+      '</main>';
+  }
+
+  function viewWorksheet(){
+    return appbar('practice')+'<main class="app wrap" id="app">'+
+      '<a class="backlink no-print" href="#/practice">&larr; Practice</a>'+
+      '<div class="page-head"><div><div class="eyebrow">Practice &middot; Worksheet 01</div><h1>Pre-market prep.</h1><p class="sub">Print this page and fill it in before the open. One page, every session.</p></div><button type="button" class="btn btn-dark no-print" data-action="print">Print worksheet</button></div>'+
+      '<div class="card">'+
+        '<div class="ws-box"><h4>1 &middot; Macro read (daily / 4-hour)</h4><ul class="check-lite"><li>Trending up</li><li>Trending down</li><li>Range</li><li>Unclear - wait for a clear level</li></ul></div>'+
+        '<div class="ws-box"><h4>2 &middot; My levels today (3-5 only)</h4><table class="ws-table"><thead><tr><th style="width:14%">Level</th><th style="width:26%">Zone</th><th style="width:28%">Basis</th><th style="width:32%">Why it matters</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr></tbody></table><p class="small muted" style="margin:4px 0 0">Basis: daily swing / prior-day high-low-close / overnight high-low / other. Zones, not laser lines.</p></div>'+
+        '<div class="ws-box"><h4>3 &middot; Reversal: what would it look like at the level?</h4><div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div></div>'+
+        '<div class="ws-box"><h4>4 &middot; Continuation: what would it look like?</h4><div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div></div>'+
+        '<div class="ws-box"><h4>5 &middot; Invalidation - where is the idea wrong?</h4><div class="ws-line"></div><div class="ws-line"></div></div>'+
+        '<div class="ws-box"><h4>6 &middot; No-trade conditions (tick any that apply today)</h4><ul class="check-lite"><li>No marked level reached in the 10-11 a.m. ET window</li><li>No candle confirmation at the level</li><li>Middle of the range / chop</li><li>Level reached outside the window</li><li>I did not plan it before the open</li></ul></div>'+
+        '<div class="ws-box"><h4>7 &middot; After the session</h4><p class="small muted" style="margin:0 0 2px">Which level did price respect? What did the candle action say? Did I follow my rules? Grade A-F.</p><div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div></div>'+
+      '</div>'+
+      '<details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:750;font-size:15px">Worked example (hypothetical) - tap to open</summary><div style="padding-top:8px"><p class="small"><b>Level:</b> prior-day low and the low of the overnight session, sitting in the same zone.</p><p class="small"><b>Why it matters:</b> price turned up from this area twice in recent weeks; sellers failed to hold below it.</p><p class="small"><b>Reversal read:</b> a long lower wick rejecting the zone, then a bullish candle closing near its high.</p><p class="small"><b>Continuation read:</b> a strong close below the zone, then a retest that fails to get back above it.</p><p class="small"><b>Invalidation:</b> a candle closes clearly through the zone and holds on the other side.</p><p class="small muted">Hypothetical illustration only - not a real chart, not a prediction, not a recommendation.</p></div></details>'+
+      '<div class="note-box"><b>Note:</b> Education only - not financial advice. No signals, no predictions. Trading involves substantial risk of loss. 18+ only. Print this page with your browser or the Print worksheet button.</div>'+
+      '</main>';
+  }
+
+  function viewDrill(){
+    var prac = practiceFor(); var isDone = !!(prac.drills && prac.drills['drill-01']);
+    return appbar('practice')+'<main class="app wrap" id="app">'+
+      '<a class="backlink" href="#/practice">&larr; Practice</a>'+
+      '<div class="page-head"><div><div class="eyebrow">Practice &middot; Drill 01</div><h1>Mark your levels.</h1><p class="sub">Look at this hypothetical chart. Mark 3-5 levels you would pay attention to before a session. Then reveal the explanation.</p></div></div>'+
+      '<div class="chart-box">'+DRILL_SVG_PLAIN+'<div class="cc">Hypothetical illustration only - not a real chart, not a prediction, not a recommendation.</div></div>'+
+      '<div class="card"><h3>Your turn</h3><ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Start on the higher timeframe. Mark the obvious swing highs and lows.</li><li>Add the prior-day high, low and close plus the overnight high and low (from your own chart).</li><li>Draw zones, not laser lines. Keep 3-5 levels, not 20.</li><li>Write down why each level matters before you look at the explanation.</li></ol><div class="lv-actions"><button type="button" class="btn btn-dark no-print" data-action="toggle-explain" data-target="drill-explain">Show explanation</button><button type="button" class="done-btn'+(isDone?' is-done':'')+'" data-action="toggle-practice" data-kind="drills" data-id="drill-01" aria-pressed="'+(isDone?'true':'false')+'">'+(isDone?'&#10003; Drill complete':'Mark drill complete')+'</button></div></div>'+
+      '<div id="drill-explain" class="hidden card" style="margin-top:12px"><h3>Explanation (hypothetical)</h3><div class="chart-box">'+DRILL_SVG_ANNOTATED+'<div class="cc">Annotated synthetic chart - education only.</div></div><ul class="takeaways"><li><b>Resistance zone (top band):</b> price turned down from this area more than once - a clear swing zone on the higher timeframe.</li><li><b>Support zone (bottom band):</b> the lowest reaction low plus a prior swing - where buyers stepped in before.</li><li><b>Reference lines:</b> prior-day high/low/close and the overnight high/low are added from your own chart on the day - they are not shown on this synthetic version.</li><li><b>Middle of the range:</b> no level, no trade. Wait for an edge.</li></ul><p class="small muted">Common mistakes: too many lines, ignoring the higher timeframe, moving levels mid-session. A level tells you where to pay attention - not what will happen.</p></div>'+
+      '<div class="card" style="margin-top:12px"><h3>Rubric - tick as you go</h3><ul class="check-lite"><li>I started from the higher timeframe.</li><li>I marked 3-5 levels, not 20.</li><li>I drew zones, not laser lines.</li><li>I included prior-day high/low/close and overnight high/low.</li><li>I wrote down why each level matters before the session.</li><li>I did not move a level to fit a trade.</li></ul></div>'+
+      '<div class="note-box"><b>Important:</b> Hypothetical illustration only. Education only - not financial advice. No signals, no predictions. Trading involves substantial risk of loss. 18+ only.</div>'+
+      '</main>';
+  }
+
+  function viewConcept(){
+    var prac = practiceFor(); var isDone = !!(prac.concepts && prac.concepts['concept-01']);
+    var link = conceptLinks()['concept-01'] || '';
+    var vidHtml = link ? '<div class="video-ready"><div><div class="eyebrow" style="color:#e6bd6c">One Concept #01 &middot; Loom</div><p class="t">Location before pattern</p><p>3-4 min &middot; Education only - not financial advice</p></div><a class="btn btn-gold" href="'+esc(link)+'" target="_blank" rel="noopener">Watch the mini-lesson &rarr;</a></div>' : '<div class="video-placeholder"><div class="play-ring" aria-hidden="true">&#9654;</div><div class="vp-eyebrow">One Concept #01 &middot; 3-4 min &middot; Loom planned</div><h3>Location before pattern</h3><p>Shannon will record this short mini-lesson. Read the idea below now - the recap and drill stand alone.</p></div>';
+    return appbar('practice')+'<main class="app wrap" id="app">'+
+      '<a class="backlink" href="#/practice">&larr; Practice</a>'+
+      '<div class="page-head"><div><div class="eyebrow">Practice &middot; One Concept #01</div><h1>Location before pattern.</h1><p class="sub">One concept a week - short, practical, no indicators.</p></div></div>'+
+      '<div class="video-slot">'+vidHtml+'<div class="video-caption">Illustrations are hypothetical - not real trades, not predictions. Education only.</div></div>'+
+      '<div class="card"><h3>The idea</h3><p>Put the same candlestick in two places on a chart. In the middle of a range, nobody cares - it is noise. At a level you marked before the open, inside the 10-11 window, the same candle is <strong>information</strong>.</p><p>The pattern is the second question. The first question is: <strong>where is this happening?</strong></p><ul class="takeaways"><li>Location first: a marked level, inside the window.</li><li>Pattern second: rejection wick, engulfing, doji, strong close - read them in plain words.</li><li>No level, no trade. A shape in the middle of nowhere is not a setup.</li></ul><p class="small muted">Education only - not financial advice. No signals, no predictions. Trading involves substantial risk of loss. 18+ only.</p></div>'+
+      '<div class="card" style="margin-top:12px"><h3>Try this (2 minutes)</h3><ol class="small" style="margin:4px 0 0;padding-left:20px"><li>Open your chart on the daily timeframe. Pick one clean swing low or swing high.</li><li>Drop to a 5-minute chart. Find one candle that reacted at that level.</li><li>Describe the candle in plain words: body, wick, close, then what the next candle did.</li></ol><div class="lv-actions"><button type="button" class="done-btn'+(isDone?' is-done':'')+'" data-action="toggle-practice" data-kind="concepts" data-id="concept-01" aria-pressed="'+(isDone?'true':'false')+'">'+(isDone?'&#10003; Concept complete':'Mark concept complete')+'</button></div></div>'+
+      '<div class="note-box"><b>Note:</b> Concept recap is part of the member platform (preview). Education only - not financial advice. No signals, no alerts.</div>'+
+      '</main>';
+  }
+
+  function viewJournal(){
+    var prac = practiceFor(); var entries = (prac.journal || []).slice().reverse();
+    var rows = entries.length ? entries.map(function(e){ return '<div class="jentry"><div class="jh"><span>'+esc(e.date||'')+' &middot; '+esc(e.mode||'')+(e.grade?' &middot; rule grade '+esc(e.grade):'')+'</span><button type="button" class="del" data-action="journal-del" data-id="'+esc(e.id)+'">Delete</button></div>'+(e.level?'<p><b>Level / context:</b> '+esc(e.level)+'</p>':'')+(e.candle?'<p><b>Candle read:</b> '+esc(e.candle)+'</p>':'')+(e.adjust?'<p><b>One adjustment:</b> '+esc(e.adjust)+'</p>':'')+'</div>'; }).join('') : '<p class="small muted">No entries yet. Add your first practice entry above.</p>';
+    return appbar('practice')+'<main class="app wrap" id="app">'+
+      '<a class="backlink" href="#/practice">&larr; Practice</a>'+
+      '<div class="page-head"><div><div class="eyebrow">Practice &middot; Journal</div><h1>Session journal.</h1><p class="sub">Grade the process, not the P&amp;L. Everything stays on this device only - do not enter account numbers, balances or passwords.</p></div></div>'+
+      '<form class="card" data-form="journal-add">'+
+        '<div class="fieldrow two"><label class="fld"><span>Date</span><input type="date" name="date" value="'+new Date().toISOString().slice(0,10)+'"></label><label class="fld"><span>Mode</span><select name="mode"><option>Observation</option><option>Paper</option><option>Other</option></select></label></div>'+
+        '<div class="fieldrow two"><label class="fld"><span>Level / context</span><input type="text" name="level" placeholder="e.g. marked support zone; 10-11 window"></label><label class="fld"><span>Rule grade</span><select name="grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>F</option></select></label></div>'+
+        '<label class="fld"><span>Candle read (plain words)</span><input type="text" name="candle" placeholder="What did the candle action say at the level?"></label>'+
+        '<label class="fld"><span>One adjustment for next time</span><textarea name="adjust" rows="2" placeholder="What will you do differently?"></textarea></label>'+
+        '<div class="lv-actions"><button class="btn btn-dark" type="submit">Add journal entry</button><button class="btn btn-ghost no-print" type="button" data-action="export-data">Download my notes &amp; journal</button><button class="btn btn-ghost no-print" type="button" data-action="clear-data">Clear my data</button></div>'+
+      '</form>'+
+      '<div class="sec-title"><h2>Entries</h2><span>'+entries.length+' saved</span></div>'+
+      '<div>'+rows+'</div>'+
+      '<div class="note-box"><b>Note:</b> Practice journal is for education only. It is not a trade log for live account data. Do not enter account numbers, balances, P&amp;L or passwords.</div>'+
       '</main>';
   }
 
@@ -367,7 +513,15 @@
     var parts = h.split('/').filter(Boolean);
     if (!parts.length) return { name:'home' };
     if (parts[0]==='lesson' && parts[1]) return { name:'lesson', id:parts[1] };
-    if (parts[0]==='workbook' || parts[0]==='plan' || parts[0]==='studio') return { name:parts[0] };
+    if (parts[0]==='workbook' || parts[0]==='plan') return { name:parts[0] };
+    if (parts[0]==='studio') return { name: DIRECTOR ? 'studio' : 'home' };
+    if (parts[0]==='practice'){
+      if (parts[1]==='worksheet-01') return { name:'worksheet' };
+      if (parts[1]==='drill-01') return { name:'drill' };
+      if (parts[1]==='journal') return { name:'journal' };
+      if (parts[1]==='concept-01') return { name:'concept' };
+      return { name:'practice' };
+    }
     return { name:'home' };
   }
 
@@ -376,7 +530,17 @@
     var u = getUser();
     if (!u){ root.innerHTML = viewGate(); return; }
     var r = parseHash();
-    var html = r.name==='lesson' ? viewLesson(r.id) : r.name==='workbook' ? viewWorkbook() : r.name==='plan' ? viewPlan() : r.name==='studio' ? viewStudio() : viewHome();
+    var html;
+    if (r.name==='lesson') html = viewLesson(r.id);
+    else if (r.name==='workbook') html = viewWorkbook();
+    else if (r.name==='plan') html = viewPlan();
+    else if (r.name==='studio') html = viewStudio();
+    else if (r.name==='practice') html = viewPractice();
+    else if (r.name==='worksheet') html = viewWorksheet();
+    else if (r.name==='drill') html = viewDrill();
+    else if (r.name==='concept') html = viewConcept();
+    else if (r.name==='journal') html = viewJournal();
+    else html = viewHome();
     root.innerHTML = html;
     window.scrollTo(0,0);
   }
@@ -402,8 +566,24 @@
       if (val) cur[lid] = val; else delete cur[lid];
       write(VIDEO_KEY, cur);
       toast(val ? 'Preview link saved for this lesson (this device only)' : 'Preview link cleared');
-      if (parseHash().name === 'lesson') render(); else render();
+      render();
       return;
+    }
+    if (f.getAttribute('data-form') === 'journal-add'){
+      e.preventDefault();
+      var fd = {};
+      ['date','mode','grade','level','candle','adjust'].forEach(function(k){ var el=f.querySelector('[name="'+k+'"]'); fd[k]= el ? (el.value||'').trim() : ''; });
+      var pr = practiceFor(); if (!pr.journal) pr.journal = [];
+      pr.journal.push({ id:'j'+Date.now(), date:fd.date, mode:fd.mode, grade:fd.grade, level:fd.level, candle:fd.candle, adjust:fd.adjust });
+      savePracticeFor(pr); toast('Journal entry saved on this device'); render(); return;
+    }
+  });
+
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-note-lesson')){
+      var id = t.getAttribute('data-note-lesson'); var n = notesFor(); n[id] = t.value; saveNotesFor(n);
+      var st = document.getElementById('note-status'); if (st) st.textContent = 'Saved on this device only.';
     }
   });
 
@@ -420,6 +600,37 @@
     if (act === 'toggle-done'){
       var lid = t.getAttribute('data-lesson'); var p = progress(); p[lid] = !p[lid]; saveProgress(p); render();
       return;
+    }
+    if (act === 'toggle-practice'){
+      var kind = t.getAttribute('data-kind'); var pid = t.getAttribute('data-id'); var pr = practiceFor();
+      if (!pr[kind]) pr[kind] = {}; pr[kind][pid] = !pr[kind][pid]; savePracticeFor(pr); render(); return;
+    }
+    if (act === 'toggle-explain'){
+      var target = document.getElementById(t.getAttribute('data-target'));
+      if (target){ target.classList.toggle('hidden'); t.textContent = target.classList.contains('hidden') ? 'Show explanation' : 'Hide explanation'; }
+      return;
+    }
+    if (act === 'print'){ window.print(); return; }
+    if (act === 'journal-del'){
+      var jid = t.getAttribute('data-id'); var pj = practiceFor(); pj.journal = (pj.journal || []).filter(function(x){ return x.id !== jid; }); savePracticeFor(pj); render(); return;
+    }
+    if (act === 'export-data'){
+      try {
+        var payload = JSON.stringify({ exportedAt: new Date().toISOString(), notes: notesFor(), practice: practiceFor(), progress: progress() }, null, 2);
+        var blob = new Blob([payload], { type: 'application/json' });
+        var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = 'new-york-open-notes.json'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000); toast('Download prepared on this device');
+      } catch(err){ toast('Download not available in this browser'); }
+      return;
+    }
+    if (act === 'clear-data'){
+      if (!window.confirm('Clear your notes, journal and practice progress on this device?')) return;
+      var u = getUser(); if (u){
+        var nall = read(NOTE_KEY, {}); delete nall[u.email]; write(NOTE_KEY, nall);
+        var pall = read(PRACTICE_KEY, {}); delete pall[u.email]; write(PRACTICE_KEY, pall);
+        var gall = read(PROGRESS_KEY, {}); delete gall[u.email]; write(PROGRESS_KEY, gall);
+      }
+      toast('Your local data was cleared'); render(); return;
     }
   });
 
