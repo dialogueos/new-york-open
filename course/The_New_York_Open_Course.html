@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1017">
+<meta name="description" content="The New York Open — a free price-action trading course by Shannon Taylor. Support and resistance, Japanese candlesticks, and the 10–11 a.m. New York window. Education only.">
+<title>The New York Open — Price Action Trading Course | Shannon Taylor</title>
+<style>
+  :root{
+    --paper:#f3eee2; --paper2:#ece5d5; --card:#fffbf2; --ink:#141a23; --ink2:#26303d; --muted:#5c6672;
+    --line:#d6ccb8; --gold:#b9852f; --gold2:#e6bd6c; --dark:#0c1017; --dark2:#141b26; --darkline:#28313f;
+    --up:#2f9d76; --down:#cf5344; --warn:#8a2f22; --radius:20px; --shadow:0 18px 45px rgba(26,20,10,.12);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--paper);-webkit-text-size-adjust:100%}
+  body{margin:0;background:linear-gradient(180deg,#f7f2e8 0%,var(--paper) 24%,#efe8d9 100%);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;clip-path:none;background:#fff;color:#000;padding:8px;z-index:200}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header / nav ---------- */
+  header.top{position:sticky;top:0;z-index:60;background:rgba(243,238,226,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px 8px;max-width:920px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{width:32px;height:32px;flex:0 0 auto}
+  .brand-text{line-height:1.05;min-width:0}
+  .brand-name{font-family:var(--serif);font-size:14px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .prog-label{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .bar{width:88px;height:7px;border-radius:99px;background:#dcd2be;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .3s ease}
+  nav.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 18px 10px;max-width:920px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.chips::-webkit-scrollbar{display:none}
+  nav.chips a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:750;color:#4b5664;border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:999px;padding:7px 12px;white-space:nowrap}
+  nav.chips a.active{color:#fbf6ea;background:var(--ink);border-color:var(--ink)}
+  nav.chips a.done{border-color:var(--gold);color:#7a5a1d}
+  nav.chips a.done.active{color:#fbf6ea}
+
+  /* ---------- cover ---------- */
+  .cover{margin:20px auto 0;max-width:920px;padding:0 18px}
+  .cover-card{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(120% 100% at 85% 0%,#1d2a3c 0%,var(--dark) 55%,#080b10 100%);color:#f6f0e3;border:1px solid #222c3a;box-shadow:var(--shadow);padding:30px 22px 24px}
+  .cover-card:after{content:"";position:absolute;inset:auto -20% -55% auto;width:75%;height:75%;background:radial-gradient(circle,rgba(230,189,108,.22),transparent 66%);pointer-events:none}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold2);margin-bottom:12px}
+  .cover h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,12vw,88px);line-height:.94;letter-spacing:-.03em;margin:0 0 14px}
+  .cover h1 em{font-style:italic;color:var(--gold2)}
+  .cover .sub{font-size:17.5px;color:#cfd6dd;max-width:56ch;margin:0 0 6px}
+  .cover .sub b{color:#fff6e4}
+  .cover-art{margin:18px 0 8px;border:1px solid var(--darkline);border-radius:18px;background:#0a0e14;overflow:hidden}
+  .cover-art svg{display:block;width:100%;height:auto}
+  .art-cap{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--darkline);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b97a5;font-family:var(--mono)}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .meta-pill{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid #3a4454;border-radius:999px;padding:6px 11px;color:#e7dcc4;background:rgba(255,255,255,.04)}
+  .byline{margin-top:16px;font-family:var(--serif);font-size:16px;color:#e8dfca}
+  .byline span{color:var(--gold2)}
+
+  /* ---------- main / lessons ---------- */
+  main{padding-bottom:40px}
+  section.lesson{scroll-margin-top:108px;padding:42px 18px 14px;border-top:1px solid var(--line);margin-top:26px}
+  section.lesson:first-of-type{border-top:0;margin-top:0}
+  .lesson-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .num{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:#8a641f;background:#efe2c4;border:1px solid #dbc692;border-radius:999px;padding:5px 10px;text-transform:uppercase}
+  .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold);margin:0 0 8px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,7.6vw,46px);line-height:1.04;letter-spacing:-.02em;margin:0 0 12px}
+  h3{font-size:18.5px;line-height:1.3;margin:26px 0 8px;letter-spacing:-.01em}
+  h4{font-size:15px;margin:18px 0 6px;letter-spacing:.01em}
+  p{margin:0 0 13px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:0 0 7px}
+  strong{color:#0f151d}
+  .lead{font-size:19px;line-height:1.55;color:#2a3440}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:3px 7px;background:#e9dfc9;border:1px solid #d3c4a3;color:#6f531a}
+  .tag.green{background:#dff1e8;border-color:#b5dcc9;color:#1d664b}
+  .tag.red{background:#f6dfda;border-color:#e5b8af;color:#8b2d20}
+
+  .box{background:rgba(255,251,242,.86);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 12px;margin:16px 0;box-shadow:0 10px 26px rgba(39,31,16,.05)}
+  .box > h3:first-child,.box > h4:first-child{margin-top:0}
+  .box.gold{background:#fff7e5;border-color:#e2c88d}
+  .box.risk{background:#fdf0eb;border-color:#e3b3a7}
+  .box.risk h3,.box.risk strong{color:var(--warn)}
+  .box.dark{background:var(--dark2);color:#e9e2d2;border-color:var(--darkline)}
+  .box.dark strong{color:#fff5e2}
+  .box.dark .muted{color:#aab4c0}
+  .box.quote{font-family:var(--serif);font-size:20px;line-height:1.45;padding:20px 20px 14px}
+  .box.quote p:last-child{margin-bottom:0}
+  .box.quote .who{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-top:8px}
+
+  .grid{display:grid;gap:12px}
+  @media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .mini{background:rgba(255,251,242,.8);border:1px solid var(--line);border-radius:16px;padding:15px 15px 10px}
+  .mini h4{margin:0 0 4px;font-size:15px}
+  .mini p{font-size:14px;color:#3d4854;margin-bottom:8px}
+  .mini .n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+
+  .steps{counter-reset:s;display:grid;gap:11px;margin:14px 0}
+  .step{position:relative;padding:15px 15px 12px 52px;border:1px solid var(--line);border-radius:16px;background:rgba(255,251,242,.82)}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#f7edda;font-weight:800;font-size:13px}
+  .step b{display:block;margin-bottom:2px}
+  .step p{font-size:15px;margin-bottom:6px}
+  .step .mini-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  .diagram{background:#0b0f15;border:1px solid var(--darkline);border-radius:18px;overflow:hidden;margin:16px 0}
+  .diagram svg{display:block;width:100%;height:auto}
+  .diagram .cap{font-size:12px;color:#9aa6b4;padding:9px 13px;border-top:1px solid var(--darkline);font-family:var(--mono);letter-spacing:.02em}
+
+  .quiz{border:1px solid var(--line);border-radius:18px;background:#fffaf0;padding:16px;margin:18px 0}
+  .quiz .q{font-weight:750;margin-bottom:10px}
+  .qopts{display:grid;gap:8px}
+  .qopt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.4}
+  .qopt:hover{border-color:#b9a883}
+  .qopt.correct{border-color:#2f9d76;background:#e7f5ee;color:#155d44;font-weight:700}
+  .qopt.wrong{border-color:#cf5344;background:#fbeae6;color:#8a2f22}
+  .qfb{font-size:14px;margin-top:10px;min-height:1px}
+  .qfb.ok{color:#1c6a4e}
+  .qfb.no{color:#8b2d20}
+
+  .checklist{list-style:none;padding:0;margin:8px 0 12px}
+  .checklist li{position:relative;padding-left:30px;margin-bottom:9px;font-size:15px}
+  .checklist li:before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border:2px solid #b6a887;border-radius:5px;background:#fffdf7}
+
+  .complete-wrap{margin:26px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 18px;font-weight:750;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-dark{background:var(--ink);color:#f8f0df}
+  .btn-gold{background:var(--gold);color:#160f02}
+  .btn-ghost{background:transparent;border-color:#b8a986;color:var(--ink)}
+  .done-btn{border:1px solid #c3b18c;background:#fffaf0;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:750;font-size:14px}
+  .done-btn.is-done{background:#1d5f48;border-color:#1d5f48;color:#f3f8f1}
+  .done-note{font-size:13px;color:var(--muted)}
+
+  table.terms{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 12px}
+  table.terms th,table.terms td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.terms th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap;width:30%}
+  table.terms tr:last-child td,table.terms tr:last-child th{border-bottom:0}
+
+  .scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;padding-bottom:4px}
+  .scrollx table.journal{min-width:640px}
+  .journal{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  .journal th,.journal td{border:1px solid #cfc2a8;padding:7px 8px;text-align:left;vertical-align:top}
+  .journal th{background:#efe5cf;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#5e4a1f}
+  .journal td{background:#fffdf7;color:var(--muted)}
+  .journal .fill{color:#9a8d75}
+
+  footer.cfoot{margin:56px 0 0;border-top:1px solid var(--line);background:#0c1017;color:#cdd4dc}
+  .cfoot .wrap{padding:30px 18px 38px}
+  .cfoot .fbrand{font-family:var(--serif);font-size:20px;color:#f3ebd8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .cfoot p{font-size:12.5px;line-height:1.6;color:#96a1ae;margin-bottom:8px}
+  .cfoot a{color:#e6c475}
+  .cfoot .fine{border-top:1px solid #222b38;padding-top:14px;margin-top:16px}
+
+  .toplink{display:block;text-align:right;font-size:12px;font-weight:750;color:#7c6a48;text-decoration:none;margin:10px 0 0}
+
+  @media print{
+    header.top,nav.chips,.complete-wrap,.toplink,.skip{display:none!important}
+    body{background:#fff;font-size:11.5pt}
+    .wrap{max-width:none;padding:0}
+    .cover{padding:0}
+    .cover-card{box-shadow:none;border-radius:0}
+    section.lesson{padding-top:22px;page-break-inside:auto}
+    .box,.mini,.step,.diagram,.quiz{box-shadow:none}
+    a{text-decoration:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the course</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="The New York Open mark">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1017"/>
+        <line x1="12" y1="46" x2="52" y2="46" stroke="#5d6a78" stroke-width="2" stroke-dasharray="3 3"/>
+        <line x1="12" y1="24" x2="52" y2="24" stroke="#c99b43" stroke-width="2"/>
+        <line x1="21" y1="29" x2="21" y2="44" stroke="#4fbf92" stroke-width="3"/><rect x="17" y="33" width="8" height="8" rx="1.5" fill="#4fbf92"/>
+        <line x1="32" y1="18" x2="32" y2="36" stroke="#e3bd6d" stroke-width="3"/><rect x="28" y="22" width="8" height="10" rx="1.5" fill="#e3bd6d"/>
+        <line x1="43" y1="28" x2="43" y2="52" stroke="#e07a6b" stroke-width="3"/><rect x="39" y="34" width="8" height="12" rx="1.5" fill="#e07a6b"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">The New York Open</div>
+        <div class="brand-sub">Price-action course</div>
+      </div>
+    </div>
+    <div class="prog" aria-live="polite">
+      <span class="prog-label" id="prog-label">0 / 9 done</span>
+      <span class="bar" aria-hidden="true"><i id="prog-bar"></i></span>
+    </div>
+  </div>
+  <nav class="chips" aria-label="Lessons">
+    <a href="#start" data-chip="start">Start Here</a>
+    <a href="#basics" data-chip="basics">01 Basics</a>
+    <a href="#micro-macro" data-chip="micro-macro">02 Micro/Macro</a>
+    <a href="#indicators" data-chip="indicators">03 Indicators</a>
+    <a href="#candlesticks" data-chip="candlesticks">04 Candlesticks</a>
+    <a href="#levels" data-chip="levels">05 Levels</a>
+    <a href="#nyo" data-chip="nyo">06 New York Open</a>
+    <a href="#risk" data-chip="risk">07 Risk</a>
+    <a href="#practice" data-chip="practice">08 Practice</a>
+  </nav>
+</header>
+
+<main id="start">
+  <div class="cover">
+    <div class="cover-card">
+      <div class="eyebrow">A free price-action course · Education only</div>
+      <h1>The New York <em>Open</em></h1>
+      <p class="sub">Stop guessing the market. Learn to read <b>price</b> — support and resistance, Japanese candlesticks, and the 10–11 a.m. New York window. <b>No indicators.</b></p>
+      <div class="cover-art" aria-hidden="true">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized candlestick chart with support and resistance levels">
+          <rect width="720" height="300" fill="#0a0e14"/>
+          <g stroke="#1a2230" stroke-width="1">
+            <line x1="0" y1="60" x2="720" y2="60"/><line x1="0" y1="120" x2="720" y2="120"/><line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="240" x2="720" y2="240"/>
+            <line x1="120" y1="0" x2="120" y2="300"/><line x1="240" y1="0" x2="240" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="480" y1="0" x2="480" y2="300"/><line x1="600" y1="0" x2="600" y2="300"/>
+          </g>
+          <!-- shading for the 10-11 window -->
+          <rect x="330" y="0" width="86" height="300" fill="#e6bd6c" opacity=".07"/>
+          <line x1="330" y1="0" x2="330" y2="300" stroke="#e6bd6c" stroke-width="1" stroke-dasharray="4 5" opacity=".6"/>
+          <line x1="416" y1="0" x2="416" y2="300" stroke="#e6bd6c" stroke-width="1" stroke-dasharray="4 5" opacity=".6"/>
+          <text x="373" y="22" text-anchor="middle" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1">10:00–11:00 ET</text>
+          <!-- resistance -->
+          <line x1="16" y1="76" x2="704" y2="76" stroke="#e07a6b" stroke-width="2" stroke-dasharray="8 6"/>
+          <rect x="16" y="66" width="118" height="20" rx="4" fill="#e07a6b"/>
+          <text x="24" y="80" fill="#170b08" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">RESISTANCE</text>
+          <!-- support -->
+          <line x1="16" y1="238" x2="704" y2="238" stroke="#4fbf92" stroke-width="2" stroke-dasharray="8 6"/>
+          <rect x="16" y="244" width="88" height="20" rx="4" fill="#4fbf92"/>
+          <text x="24" y="258" fill="#07170f" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">SUPPORT</text>
+          <!-- candles: an illustrative path that runs up to resistance in the window, rejects, then sells down -->
+          <g stroke-width="2">
+            <!-- early drift down -->
+            <line x1="60" y1="118" x2="60" y2="176" stroke="#e07a6b"/><rect x="55" y="128" width="10" height="36" rx="1.5" fill="#e07a6b"/>
+            <line x1="86" y1="136" x2="86" y2="196" stroke="#e07a6b"/><rect x="81" y="146" width="10" height="38" rx="1.5" fill="#e07a6b"/>
+            <line x1="112" y1="170" x2="112" y2="216" stroke="#4fbf92"/><rect x="107" y="180" width="10" height="26" rx="1.5" fill="#4fbf92"/>
+            <line x1="138" y1="164" x2="138" y2="214" stroke="#4fbf92"/><rect x="133" y="176" width="10" height="24" rx="1.5" fill="#4fbf92"/>
+            <line x1="164" y1="152" x2="164" y2="200" stroke="#e07a6b"/><rect x="159" y="160" width="10" height="28" rx="1.5" fill="#e07a6b"/>
+            <!-- rally -->
+            <line x1="190" y1="140" x2="190" y2="188" stroke="#4fbf92"/><rect x="185" y="148" width="10" height="30" rx="1.5" fill="#4fbf92"/>
+            <line x1="216" y1="118" x2="216" y2="160" stroke="#4fbf92"/><rect x="211" y="124" width="10" height="26" rx="1.5" fill="#4fbf92"/>
+            <line x1="242" y1="104" x2="242" y2="144" stroke="#4fbf92"/><rect x="237" y="112" width="10" height="22" rx="1.5" fill="#4fbf92"/>
+            <line x1="268" y1="96" x2="268" y2="134" stroke="#e07a6b"/><rect x="263" y="102" width="10" height="22" rx="1.5" fill="#e07a6b"/>
+            <line x1="294" y1="104" x2="294" y2="140" stroke="#4fbf92"/><rect x="289" y="110" width="10" height="20" rx="1.5" fill="#4fbf92"/>
+            <line x1="320" y1="96" x2="320" y2="132" stroke="#4fbf92"/><rect x="315" y="100" width="10" height="22" rx="1.5" fill="#4fbf92"/>
+            <!-- window: push into resistance, rejection wick, then bearish engulfing -->
+            <line x1="340" y1="82" x2="340" y2="126" stroke="#4fbf92"/><rect x="335" y="96" width="10" height="24" rx="1.5" fill="#4fbf92"/>
+            <line x1="364" y1="66" x2="364" y2="112" stroke="#b9c3cf" stroke-width="2"/><rect x="359" y="74" width="10" height="20" rx="1.5" fill="#e07a6b"/>
+            <line x1="388" y1="78" x2="388" y2="134" stroke="#e07a6b"/><rect x="383" y="86" width="10" height="36" rx="1.5" fill="#e07a6b"/>
+            <line x1="412" y1="112" x2="412" y2="166" stroke="#e07a6b"/><rect x="407" y="120" width="10" height="34" rx="1.5" fill="#e07a6b"/>
+            <!-- sell-off to support -->
+            <line x1="438" y1="144" x2="438" y2="198" stroke="#e07a6b"/><rect x="433" y="152" width="10" height="34" rx="1.5" fill="#e07a6b"/>
+            <line x1="464" y1="178" x2="464" y2="230" stroke="#e07a6b"/><rect x="459" y="186" width="10" height="32" rx="1.5" fill="#e07a6b"/>
+            <line x1="490" y1="206" x2="490" y2="250" stroke="#4fbf92"/><rect x="485" y="214" width="10" height="24" rx="1.5" fill="#4fbf92"/>
+            <line x1="516" y1="196" x2="516" y2="244" stroke="#4fbf92"/><rect x="511" y="204" width="10" height="24" rx="1.5" fill="#4fbf92"/>
+            <line x1="542" y1="176" x2="542" y2="228" stroke="#4fbf92"/><rect x="537" y="186" width="10" height="30" rx="1.5" fill="#4fbf92"/>
+            <line x1="568" y1="164" x2="568" y2="212" stroke="#4fbf92"/><rect x="563" y="172" width="10" height="26" rx="1.5" fill="#4fbf92"/>
+            <line x1="594" y1="148" x2="594" y2="196" stroke="#4fbf92"/><rect x="589" y="156" width="10" height="26" rx="1.5" fill="#4fbf92"/>
+            <line x1="620" y1="136" x2="620" y2="182" stroke="#e07a6b"/><rect x="615" y="144" width="10" height="24" rx="1.5" fill="#e07a6b"/>
+            <line x1="646" y1="128" x2="646" y2="172" stroke="#4fbf92"/><rect x="641" y="136" width="10" height="22" rx="1.5" fill="#4fbf92"/>
+          </g>
+          <!-- annotation -->
+          <circle cx="364" cy="74" r="15" fill="none" stroke="#e6bd6c" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <text x="450" y="40" fill="#9aa7b6" font-family="ui-monospace,Menlo,monospace" font-size="11">candle action at a marked level</text>
+          <line x1="378" y1="66" x2="448" y2="42" stroke="#5a6676" stroke-width="1"/>
+        </svg>
+        <div class="art-cap"><span>Illustration — hypothetical, not a real chart</span><span>X-ray of the method</span></div>
+      </div>
+      <div class="cover-meta">
+        <span class="meta-pill">8 lessons + start here</span>
+        <span class="meta-pill">Drills &amp; journal</span>
+        <span class="meta-pill">Mobile + printable</span>
+        <span class="meta-pill">Free · no payment</span>
+      </div>
+      <p class="byline">By <span>Shannon Taylor</span> · © 2026 Shannon Taylor Daniels</p>
+    </div>
+  </div>
+
+  <!-- ============ START HERE ============ -->
+  <section class="lesson wrap" id="start-lesson" data-lesson="start">
+    <div class="lesson-head"><span class="num">Start here</span></div>
+    <h2>Welcome. Read this page first.</h2>
+    <p class="lead">I'm Shannon Taylor. In 2017 I started my high-ticket sales journey — and, like a lot of people, I was listening to motivational speeches. One of those speeches led me to a workshop. That workshop led me to learning how to trade stocks.</p>
+    <p>Since the summer of 2017 I've learned options, Forex and futures. I've studied technical analysis from a range of approaches. And here's the thing I kept coming back to: <strong>you don't need all those indicators.</strong></p>
+    <p>People ask me all the time: <em>"Shannon, can you teach me how to trade?"</em> This course is my answer. It is the way I actually read a chart: <strong>price action</strong> — support and resistance, Japanese candlesticks, and the New York Open strategy, between 10 and 11 a.m. New York time. No indicators.</p>
+
+    <div class="box quote">
+      <p>"Not trying to guess the market, but following smart money."</p>
+      <p class="who">— Shannon Taylor</p>
+    </div>
+
+    <h3>The whole course in 60 seconds</h3>
+    <ol>
+      <li><strong>You can use indicators — just know what they are.</strong> They are lagging information of what is happening at price. Understanding price comes first.</li>
+      <li><strong>Price leaves footprints.</strong> Support and resistance mark where price has reacted before. Japanese candlesticks tell you what buyers and sellers are doing when price gets there.</li>
+      <li><strong>The New York Open strategy.</strong> Before the market opens, see what happened and mark your levels. Between 10 and 11 a.m. ET, wait for price to reach one of those marked levels and for candle action to show a reversal or continuation.</li>
+      <li><strong>No guessing.</strong> You don't predict. You prepare, wait, and read the evidence price gives you at the level.</li>
+      <li><strong>The rule:</strong> no level, no trade. No confirmation, no trade. No plan, no trade.</li>
+    </ol>
+
+    <h3>How to use this workbook</h3>
+    <ul>
+      <li>Read one lesson at a time. Each one ends with a quick check and a drill.</li>
+      <li>Tap <strong>"Mark lesson complete"</strong> at the end of each lesson. Your progress is saved on this device (nothing is sent anywhere).</li>
+      <li>Do the drills on charts you pull up yourself. Mark levels <em>before</em> the session — that is the whole discipline.</li>
+      <li>Print or save this page as a PDF if you like paper. The journal pages at the end are made for printing.</li>
+    </ul>
+
+    <p class="small muted"><strong>Keep going:</strong> this workbook is free — read it, print it and keep it. The member library preview is free too: lessons, progress, practice tools and Loom walkthroughs as they are added. No payment, no subscription.</p>
+
+    <div class="box risk">
+      <h3>⚠ Important — read before you continue</h3>
+      <p><strong>This course is for education only.</strong> It is not financial, investment, trading, tax or legal advice, and it is not a recommendation, solicitation or offer to buy or sell any stock, option, future, forex pair or other instrument. Nothing here is personalised advice.</p>
+      <p><strong>Trading involves substantial risk of loss</strong> and is not suitable for everybody. Futures, options, Forex and other leveraged products can lose money quickly, and losses can exceed your deposit. Only ever trade with money you can afford to lose.</p>
+      <p><strong>All charts, setups and examples in this course are hypothetical illustrations</strong> — not real trades, not live results and not predictions. Past performance does not guarantee future results. No earnings, profits or results are promised or implied. <strong>This course does not provide trade signals, managed accounts or personalised recommendations.</strong></p>
+      <p><strong>18+ only.</strong> Consult a qualified professional before making any financial decision. By continuing you confirm you have read and understood this notice. Not affiliated with any exchange, tournament or event.</p>
+    </div>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="start">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 01 BASICS ============ -->
+  <section class="lesson wrap" id="basics" data-lesson="basics">
+    <div class="lesson-head"><span class="num">Lesson 01</span><span class="tag">Foundations</span></div>
+    <h2>Trading basics: what you're actually doing</h2>
+    <p class="lead">Before candlesticks, before levels, before the strategy — you need to know what a trade actually is and what moves price.</p>
+
+    <h3>What trading is</h3>
+    <p>Trading is buying and selling an instrument to profit from its price movement. A market is an auction: buyers and sellers meet, orders get filled, and every transaction leaves a mark on the chart. When people say "the market went up," they mean the last trades happened at higher prices than before.</p>
+    <p>The chart is not a mysterious force. It is a <strong>record of decisions</strong> — fear, conviction, patience, panic — all turned into price.</p>
+
+    <h3>The four markets — and how I came up</h3>
+    <p>My path went stocks → options → Forex → futures. You don't have to trade all of them. What matters is that they all speak the same language: <strong>price</strong>.</p>
+    <div class="grid two">
+      <div class="mini"><span class="n">01</span><h4>Stocks</h4><p>Shares of a company. You profit when the price rises (long) or falls (short), depending on your strategy. Price moves on supply and demand, news, earnings and sentiment.</p></div>
+      <div class="mini"><span class="n">02</span><h4>Options</h4><p>Contracts that give the buyer the right — not the obligation — to buy or sell an underlying at a set price before a date. Price depends on the underlying, time and volatility. You can lose the whole premium.</p></div>
+      <div class="mini"><span class="n">03</span><h4>Forex</h4><p>Currencies traded in pairs, like EUR/USD. It is a global, nearly 24-hour market, usually traded with leverage. Moves are quoted in pips.</p></div>
+      <div class="mini"><span class="n">04</span><h4>Futures</h4><p>Standardised exchange-traded contracts to buy or sell an asset at a set price on a future date. Leveraged, with a margin requirement. The New York Open strategy in this course is explained on index futures — like the E-mini or Micro E-mini — traded in New York hours.</p></div>
+    </div>
+
+    <h3>Five words you need</h3>
+    <table class="terms">
+      <tr><th>Long</th><td>You buy because you expect price to go up.</td></tr>
+      <tr><th>Short</th><td>You sell because you expect price to go down.</td></tr>
+      <tr><th>Position</th><td>The trade you currently hold.</td></tr>
+      <tr><th>Stop loss / invalidation</th><td>The price where your idea is wrong and you exit. Decide it before you enter.</td></tr>
+      <tr><th>Leverage</th><td>Using margin to control a larger position than your capital. It magnifies both gains and losses.</td></tr>
+    </table>
+
+    <h3>What moves price</h3>
+    <p>Price moves when buyers and sellers disagree about value and one side is more aggressive than the other. Big orders, news releases, earnings, economic data and the crowd's emotions all show up in the same place: <strong>the chart</strong>.</p>
+    <p>You don't need to know what every participant is thinking. You need to know where price is, where it has reacted before, and what it is doing right now.</p>
+
+    <div class="box gold">
+      <h3>Shannon's note</h3>
+      <p>"I've learned how to trade every instrument I could get my hands on. Different markets, same lesson: the people who last are the ones who learn to read price — not the ones collecting indicators."</p>
+    </div>
+
+    <h3>Why most beginners lose</h3>
+    <ul>
+      <li>They trade without a plan — and without a level to trade against.</li>
+      <li>They chase moves after they've already happened.</li>
+      <li>They use too much size and leverage for their account.</li>
+      <li>They have no limit on risk and no stop.</li>
+      <li>They follow noise instead of reading price.</li>
+    </ul>
+    <p>Trading is a skill, not a lottery ticket. This course is about building the skill.</p>
+
+    <div class="quiz" data-quiz="q-basics">
+      <div class="q">Quick check: what is the chart?</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">A prediction of where price will go next</button>
+        <button type="button" class="qopt" data-correct="1">A record of what buyers and sellers have done</button>
+        <button type="button" class="qopt" data-correct="0">A list of the best indicators</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 01</h3>
+    <p>Open any chart you follow. In your own words, write down: (1) what instrument it is; (2) what a single candle on this timeframe represents; (3) where the last three significant moves started and ended. No indicators yet.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="basics">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 02 MICRO / MACRO ============ -->
+  <section class="lesson wrap" id="micro-macro" data-lesson="micro-macro">
+    <div class="lesson-head"><span class="num">Lesson 02</span><span class="tag">Zoom</span></div>
+    <h2>Micro &amp; macro: two lenses on the same chart</h2>
+    <p class="lead">Every chart can be read from far away and up close. The macro tells you <em>where</em> to look. The micro tells you <em>when</em> to pay attention.</p>
+
+    <div class="grid two">
+      <div class="mini">
+        <span class="n">Micro</span>
+        <h4>The close-up</h4>
+        <p>The smaller timeframe you trade — intraday, 1-minute to 15-minute. It shows the exact level, the candle reaction, the entry and the exit. It answers: <strong>"Is now the moment?"</strong></p>
+      </div>
+      <div class="mini">
+        <span class="n">Macro</span>
+        <h4>The big picture</h4>
+        <p>The higher timeframe — daily, 4-hour, even weekly. It shows the trend, the major support and resistance, and where price has been reacting for days or weeks. It answers: <strong>"Where should I be looking?"</strong></p>
+      </div>
+    </div>
+
+    <h3>Why you need both</h3>
+    <p>Macro gives context. Micro gives timing. The best-looking candle pattern in the middle of nowhere is just noise. A small candle pattern at a level that matters on the daily chart is <strong>information</strong>.</p>
+    <p>A way to think about it:</p>
+    <ul>
+      <li><strong>Macro → mark the level.</strong> "This is the zone where price has turned before."</li>
+      <li><strong>Micro → read the reaction.</strong> "Look how it got there, and what the candle just did."</li>
+      <li><strong>Don't trade the middle of the range.</strong> Wait for one edge.</li>
+    </ul>
+
+    <div class="diagram">
+      <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of macro range with support and resistance levels and a micro window">
+        <rect width="720" height="280" fill="#0b0f15"/>
+        <g stroke="#1a2230" stroke-width="1"><line x1="0" y1="50" x2="720" y2="50"/><line x1="0" y1="100" x2="720" y2="100"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="200" x2="720" y2="200"/><line x1="0" y1="250" x2="720" y2="250"/></g>
+        <rect x="14" y="54" width="692" height="34" fill="#e07a6b" opacity=".16"/>
+        <line x1="14" y1="72" x2="706" y2="72" stroke="#e07a6b" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="24" y="46" fill="#e07a6b" font-family="ui-monospace,Menlo,monospace" font-size="11">MACRO RESISTANCE (daily zone)</text>
+        <rect x="14" y="206" width="692" height="34" fill="#4fbf92" opacity=".16"/>
+        <line x1="14" y1="224" x2="706" y2="224" stroke="#4fbf92" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="24" y="262" fill="#4fbf92" font-family="ui-monospace,Menlo,monospace" font-size="11">MACRO SUPPORT (daily zone)</text>
+        <path d="M30 196 L70 150 L110 178 L150 120 L190 150 L230 106 L270 130 L310 92 L350 122 L390 100 L430 140 L470 188 L510 160 L550 196 L590 170 L630 202 L670 178" fill="none" stroke="#8a97a8" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="312" y="86" width="84" height="138" fill="#e6bd6c" opacity=".1"/>
+        <line x1="312" y1="72" x2="312" y2="224" stroke="#e6bd6c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="396" y1="72" x2="396" y2="224" stroke="#e6bd6c" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="354" y="20" text-anchor="middle" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="11">10:00–11:00 ET — the micro window</text>
+        <line x1="354" y1="26" x2="354" y2="80" stroke="#e6bd6c" stroke-width="1.5"/>
+        <circle cx="354" cy="88" r="18" fill="none" stroke="#e6bd6c" stroke-width="1.6" stroke-dasharray="3 3"/>
+      </svg>
+      <div class="cap">Illustration — hypothetical levels and path. Not a real chart, not a prediction.</div>
+    </div>
+
+    <h3>The session clock (New York time)</h3>
+    <p>Markets have rhythms. The New York cash open for stocks is 9:30 a.m. ET. Index futures trade nearly 24 hours, but the morning session in New York is where the strategy in this course lives. The window we care about is <strong>10:00 to 11:00 a.m. ET</strong> — after the opening noise has settled.</p>
+    <p>If you trade a different market or a different session, the idea is the same: mark your levels before the session, then wait for price to come to them. For this course, we use the New York morning.</p>
+
+    <div class="quiz" data-quiz="q-mm">
+      <div class="q">Quick check: which one tells you <em>when</em> to pay attention?</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">The macro timeframe</button>
+        <button type="button" class="qopt" data-correct="1">The micro timeframe</button>
+        <button type="button" class="qopt" data-correct="0">The moving average</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 02</h3>
+    <p>Open a daily chart. Mark the two or three most obvious levels price has respected over recent weeks. Then drop to a 5-minute chart and mark today's high, low and the two clearest intraday levels. Take a screenshot of each and save them side by side.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="micro-macro">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 03 INDICATORS ============ -->
+  <section class="lesson wrap" id="indicators" data-lesson="indicators">
+    <div class="lesson-head"><span class="num">Lesson 03</span><span class="tag">Focus</span></div>
+    <h2>Why indicators lag — and what to watch instead</h2>
+    <p class="lead">You can use indicators. Just understand what they are: <strong>lagging information of what is happening at price.</strong> If you only learn indicators, you learn about the shadow instead of the object.</p>
+
+    <h3>What an indicator actually is</h3>
+    <p>Every indicator is a calculation built from price data that already happened. A moving average averages past closes. RSI compares the size of recent gains and losses. MACD is a difference between two moving averages. They summarise history.</p>
+    <p>They respond <em>after</em> price moves. That is the point — and the limitation.</p>
+    <ul>
+      <li>A moving-average crossover happens after price has already moved.</li>
+      <li>"Overbought" can stay "overbought" while price keeps rising.</li>
+      <li>"Oversold" can get more oversold while price keeps falling.</li>
+    </ul>
+    <p>Indicators can help describe the market. They cannot tell you where price is likely to react. Price itself does that.</p>
+
+    <h3>What price gives you instead</h3>
+    <div class="grid two">
+      <div class="mini"><span class="n">1</span><h4>Level</h4><p>Has price reacted here before? A prior high, low or zone that mattered.</p></div>
+      <div class="mini"><span class="n">2</span><h4>Reaction</h4><p>How is price arriving? Fast and vertical, or slow and grinding? Does it reject the level?</p></div>
+      <div class="mini"><span class="n">3</span><h4>Candle action</h4><p>What do the Japanese candlesticks say is happening right now — buyers or sellers taking over?</p></div>
+      <div class="mini"><span class="n">4</span><h4>Context</h4><p>Where is price relative to the bigger picture (macro)? Is this the top, bottom or middle of the range?</p></div>
+    </div>
+
+    <div class="box gold">
+      <h3>The rule for this course</h3>
+      <p>No indicators on the chart. For the rest of this workbook: price, levels, candles, and a marked-up chart — nothing else. If you ever add indicators later, you will be adding them on top of an understanding of price, not instead of one.</p>
+    </div>
+
+    <div class="quiz" data-quiz="q-ind">
+      <div class="q">Quick check: why do we say an indicator is "lagging information"?</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">Because it is always wrong</button>
+        <button type="button" class="qopt" data-correct="1">Because it is calculated from price that has already happened</button>
+        <button type="button" class="qopt" data-correct="0">Because it only appears on the daily chart</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 03</h3>
+    <p>Take a chart. Delete every indicator. Now mark the last three places where price reversed or stalled. Note what price did <em>before</em> each reversal: where did it come from, how fast did it move, and did it react at a level? Do this on two different days this week.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="indicators">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 04 CANDLESTICKS ============ -->
+  <section class="lesson wrap" id="candlesticks" data-lesson="candlesticks">
+    <div class="lesson-head"><span class="num">Lesson 04</span><span class="tag">Reading price I</span></div>
+    <h2>Japanese candlesticks: what does this candle tell you?</h2>
+    <p class="lead">A candlestick is a picture of a fight between buyers and sellers during one slice of time. Learn to read the fight — not just memorise the names.</p>
+
+    <h3>Anatomy of a candle</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomy of a candlestick: open, close, high, low, body, wicks">
+        <rect width="720" height="260" fill="#0b0f15"/>
+        <!-- green candle -->
+        <line x1="220" y1="30" x2="220" y2="232" stroke="#4fbf92" stroke-width="4"/>
+        <rect x="188" y="92" width="64" height="104" rx="6" fill="#4fbf92"/>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#c7d1db">
+          <line x1="220" y1="30" x2="470" y2="30" stroke="#4a5666" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="478" y="34" fill="#9aa7b6">High</text>
+          <line x1="252" y1="92" x2="470" y2="92" stroke="#4a5666" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="478" y="96" fill="#9aa7b6">Close</text>
+          <line x1="252" y1="196" x2="470" y2="196" stroke="#4a5666" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="478" y="200" fill="#9aa7b6">Open</text>
+          <line x1="220" y1="232" x2="470" y2="232" stroke="#4a5666" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="478" y="236" fill="#9aa7b6">Low</text>
+          <text x="34" y="146" fill="#e6bd6c">BODY</text>
+          <line x1="86" y1="142" x2="186" y2="142" stroke="#e6bd6c" stroke-width="1.5"/>
+          <text x="34" y="72" fill="#9aa7b6">UPPER WICK</text>
+          <line x1="130" y1="66" x2="216" y2="66" stroke="#5a6676" stroke-width="1.5"/>
+          <text x="34" y="222" fill="#9aa7b6">LOWER WICK</text>
+          <line x1="130" y1="216" x2="216" y2="216" stroke="#5a6676" stroke-width="1.5"/>
+        </g>
+        <rect x="560" y="70" width="140" height="120" rx="12" fill="#111823" stroke="#28313f"/>
+        <text x="630" y="98" text-anchor="middle" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="11">GREEN / BULLISH</text>
+        <text x="630" y="122" text-anchor="middle" fill="#d5dde5" font-family="ui-monospace,Menlo,monospace" font-size="12">Close above open</text>
+        <text x="630" y="150" text-anchor="middle" fill="#8d99a7" font-family="ui-monospace,Menlo,monospace" font-size="11">Red candle = close</text>
+        <text x="630" y="166" text-anchor="middle" fill="#8d99a7" font-family="ui-monospace,Menlo,monospace" font-size="11">below open (bearish)</text>
+      </svg>
+      <div class="cap">One candle = open, high, low, close for one slice of time. Illustration only.</div>
+    </div>
+    <ul>
+      <li><strong>Body</strong> — the distance between open and close. A big body means one side was in control.</li>
+      <li><strong>Wick (shadow)</strong> — the highest and lowest price reached during the period. A long wick means price went there and was rejected.</li>
+      <li><strong>Green / white</strong> — close above open (buyers won the period). <strong>Red / black</strong> — close below open (sellers won).</li>
+    </ul>
+
+    <h3>The candle reads that matter at a level</h3>
+    <p>Names are useful shorthand. What matters is the <em>story</em>: who tried, who failed, who took control.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrations of rejection wicks, engulfing candles, and a doji">
+        <rect width="720" height="260" fill="#0b0f15"/>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#9aa7b6" text-anchor="middle">
+          <!-- hammer at support -->
+          <line x1="40" y1="180" x2="680" y2="180" stroke="#4fbf92" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/>
+          <line x1="20" y1="180" x2="100" y2="180" stroke="#4fbf92" stroke-width="2"/>
+          <!-- hammer -->
+          <line x1="110" y1="80" x2="110" y2="214" stroke="#4fbf92" stroke-width="2.5"/>
+          <rect x="103" y="112" width="14" height="30" rx="2" fill="#4fbf92"/>
+          <text x="110" y="240">Hammer / rejection</text>
+          <text x="110" y="52" fill="#e6bd6c">At SUPPORT</text>
+          <!-- shooting star -->
+          <line x1="110" y1="60" x2="180" y2="60" stroke="#e07a6b" stroke-width="2"/>
+          <line x1="210" y1="50" x2="210" y2="182" stroke="#e07a6b" stroke-width="2.5"/>
+          <rect x="203" y="140" width="14" height="26" rx="2" fill="#e07a6b"/>
+          <text x="210" y="212">Rejection wick</text>
+          <text x="210" y="30" fill="#e6bd6c">At RESISTANCE</text>
+          <!-- bullish engulfing -->
+          <line x1="300" y1="150" x2="300" y2="210" stroke="#e07a6b" stroke-width="2"/>
+          <rect x="293" y="164" width="14" height="30" rx="2" fill="#e07a6b"/>
+          <line x1="332" y1="120" x2="332" y2="206" stroke="#4fbf92" stroke-width="2"/>
+          <rect x="323" y="138" width="18" height="56" rx="2" fill="#4fbf92"/>
+          <text x="316" y="240">Bullish engulfing</text>
+          <!-- bearish engulfing -->
+          <line x1="430" y1="86" x2="430" y2="150" stroke="#4fbf92" stroke-width="2"/>
+          <rect x="423" y="102" width="14" height="34" rx="2" fill="#4fbf92"/>
+          <line x1="462" y1="70" x2="462" y2="164" stroke="#e07a6b" stroke-width="2"/>
+          <rect x="453" y="82" width="18" height="62" rx="2" fill="#e07a6b"/>
+          <text x="446" y="212">Bearish engulfing</text>
+          <!-- doji -->
+          <line x1="578" y1="92" x2="578" y2="176" stroke="#c7d1db" stroke-width="2"/>
+          <rect x="571" y="130" width="14" height="5" rx="1" fill="#c7d1db"/>
+          <text x="578" y="212">Doji / indecision</text>
+          <!-- context line -->
+          <text x="646" y="120" fill="#5a6676">wait:</text>
+          <text x="646" y="136" fill="#5a6676">needs the</text>
+          <text x="646" y="152" fill="#5a6676">next candle</text>
+        </g>
+      </svg>
+      <div class="cap">Stylised candle reads. A candle alone is not a signal — location is everything.</div>
+    </div>
+
+    <h3>How to read them at a level</h3>
+    <ul>
+      <li><strong>Rejection wick at support</strong> — sellers pushed price down but buyers slammed it back. A long lower tail with a close near the high says buyers defended the level.</li>
+      <li><strong>Rejection wick at resistance</strong> — buyers pushed up but sellers slammed it back. A long upper tail with a close near the low says sellers defended the level.</li>
+      <li><strong>Engulfing</strong> — the new candle's body covers the prior candle's body. Momentum just shifted hands.</li>
+      <li><strong>Doji / small body</strong> — indecision. The market is deciding. Wait for the next candle to show its hand.</li>
+      <li><strong>Strong close near the high/low</strong> — one side is in control. A strong close through a level and a hold can signal <em>continuation</em>.</li>
+    </ul>
+
+    <div class="box gold">
+      <h3>The one sentence to remember</h3>
+      <p><strong>The candle tells you what happened. The level tells you whether it matters.</strong> Never read a candle in isolation — read it where it happens.</p>
+    </div>
+
+    <h3>Two mistakes beginners make</h3>
+    <ol>
+      <li><strong>Trading a shape instead of a location.</strong> A hammer in the middle of a range is noise. The same hammer at a marked level, inside the window, is information.</li>
+      <li><strong>Forcing the pattern.</strong> If you have to squint to call it a hammer, it isn't one. Wait for the setup you planned.</li>
+    </ol>
+
+    <div class="quiz" data-quiz="q-candles">
+      <div class="q">Quick check: price hits a marked support level and prints a long lower wick, closing near its high. What is the candle telling you?</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">Sellers are in full control</button>
+        <button type="button" class="qopt" data-correct="1">Buyers defended the level — the lower prices were rejected</button>
+        <button type="button" class="qopt" data-correct="0">It is a guarantee price will go up</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 04</h3>
+    <p>Find five candles that show a strong reaction at a level (three at support, two at resistance) from last week. For each: what did the body close like, how long was the wick, and what happened over the next three candles? Do not use the word "hammer" until you have described the price action in plain words.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="candlesticks">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 05 LEVELS ============ -->
+  <section class="lesson wrap" id="levels" data-lesson="levels">
+    <div class="lesson-head"><span class="num">Lesson 05</span><span class="tag">Reading price II</span></div>
+    <h2>Support &amp; resistance: marking the map before the open</h2>
+    <p class="lead">If you only had one tool, make it this: <strong>support and resistance.</strong> It is the skeleton of the New York Open strategy.</p>
+
+    <h3>What support and resistance are</h3>
+    <ul>
+      <li><strong>Support</strong> is a price area where buying has been strong enough to stop a decline — price has bounced or stalled there before.</li>
+      <li><strong>Resistance</strong> is a price area where selling has been strong enough to stop a rally.</li>
+    </ul>
+    <p>A level is not a magic line. It is a <strong>zone where traders remember prices</strong>. Orders collect around the places where price has made big moves before.</p>
+
+    <h3>How to mark your levels — every day, the same way</h3>
+    <div class="steps">
+      <div class="step"><span class="mini-label">Step 1</span><b>Start on the higher timeframe.</b><p>Open the daily chart. Mark the obvious swing highs and swing lows — the spots where price clearly turned.</p></div>
+      <div class="step"><span class="mini-label">Step 2</span><b>Add yesterday's landmarks.</b><p>Previous day's high, low and close. The overnight / pre-market high and low. These are reference points the whole market watches.</p></div>
+      <div class="step"><span class="mini-label">Step 3</span><b>Draw zones, not laser lines.</b><p>Look at where the wicks clustered and draw a band around it. Price is messy; your levels should be honest about that.</p></div>
+      <div class="step"><span class="mini-label">Step 4</span><b>Keep it clean.</b><p>Three to five levels. If your chart has twenty lines on it, you have none. Only the levels you would actually act at survive.</p></div>
+      <div class="step"><span class="mini-label">Step 5</span><b>Write them down before the session.</b><p>Once the session starts, you do not move levels to fit the trade. The list is the list.</p></div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of support, resistance and a role-reversal retest">
+        <rect width="720" height="280" fill="#0b0f15"/>
+        <g stroke="#1a2230" stroke-width="1"><line x1="0" y1="60" x2="720" y2="60"/><line x1="0" y1="120" x2="720" y2="120"/><line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="240" x2="720" y2="240"/></g>
+        <rect x="20" y="64" width="680" height="24" fill="#e07a6b" opacity=".18"/>
+        <line x1="20" y1="76" x2="700" y2="76" stroke="#e07a6b" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <text x="30" y="52" fill="#e07a6b" font-family="ui-monospace,Menlo,monospace" font-size="11">RESISTANCE ZONE</text>
+        <rect x="20" y="204" width="680" height="24" fill="#4fbf92" opacity=".18"/>
+        <line x1="20" y1="216" x2="700" y2="216" stroke="#4fbf92" stroke-width="1.8" stroke-dasharray="7 5"/>
+        <text x="30" y="252" fill="#4fbf92" font-family="ui-monospace,Menlo,monospace" font-size="11">SUPPORT ZONE</text>
+        <path d="M30 196 L80 176 L120 190 L165 150 L205 176 L250 120 L290 92 L330 118 L370 76 L410 100 L450 76 L490 112 L530 66 L570 96 L610 72" fill="none" stroke="#cfd8e2" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="530" cy="66" r="10" fill="none" stroke="#e6bd6c" stroke-width="2"/>
+        <text x="545" y="50" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="10.5">break above</text>
+        <path d="M610 72 C620 90 630 100 640 104" fill="none" stroke="#e6bd6c" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="640" cy="104" r="8" fill="none" stroke="#e6bd6c" stroke-width="2"/>
+        <text x="576" y="132" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="10.5">retest holds → old resistance becomes support</text>
+      </svg>
+      <div class="cap">Hypothetical illustration: support, resistance, break and retest. Not a real chart or a recommendation.</div>
+    </div>
+
+    <h3>Why levels work</h3>
+    <p>Markets have memory. Traders who bought at a level remember it; traders who sold there remember it too. Orders — stops, entries, targets — cluster around the same prices. That is why price reacts where it has reacted before.</p>
+    <p>None of that means a level will hold. A level is not a promise. It tells you <strong>where to pay attention</strong> — not what will happen.</p>
+
+    <h3>Support becomes resistance (and back again)</h3>
+    <p>When price breaks <em>through</em> a resistance level with conviction and then comes back to test it from above, that old resistance can start acting like support. The reverse is true for support broken to the downside. This is called a <strong>role reversal</strong> or a <strong>retest</strong>. It is one of the cleanest continuation setups you will see at a marked level.</p>
+
+    <h3>What makes a level worth marking</h3>
+    <ul>
+      <li>It produced a clear reaction before (a sharp bounce or a strong rejection).</li>
+      <li>It is a <strong>swing point</strong> — a high or low that stands out on the chart.</li>
+      <li>It lines up with a previous day's high/low or the overnight high/low.</li>
+      <li>It is fresh, not a line that has been chopped through 10 times.</li>
+    </ul>
+
+    <div class="quiz" data-quiz="q-levels">
+      <div class="q">Quick check: what is a level for?</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">It tells you exactly what price will do</button>
+        <button type="button" class="qopt" data-correct="1">It tells you where to pay attention and wait for a reaction</button>
+        <button type="button" class="qopt" data-correct="0">It replaces the need for a stop</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 05</h3>
+    <p>Before the next session opens: mark exactly three to five levels on your chart — previous day's high and low, the overnight high and low, and one clear swing level. Take a screenshot. After the close, review which levels price actually respected. Repeat for five sessions.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="levels">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 06 NEW YORK OPEN ============ -->
+  <section class="lesson wrap" id="nyo" data-lesson="nyo">
+    <div class="lesson-head"><span class="num">Lesson 06</span><span class="tag">The strategy</span></div>
+    <h2>The New York Open strategy: 10 to 11</h2>
+    <p class="lead">This is the method I use. No indicators. One chart, a handful of levels, and a window. You are not guessing the market — you are preparing for where price is likely to react, and then reading the evidence.</p>
+
+    <div class="box quote">
+      <p>"Before the market opens, see what happened. Mark support and resistance. Between 10 and 11 a.m., price reaches one of our marked levels and the candlestick action tells us: reversal or continuation."</p>
+      <p class="who">— The strategy in one breath</p>
+    </div>
+
+    <h3>The five steps</h3>
+    <div class="steps">
+      <div class="step">
+        <span class="mini-label">Step 1 · Before the open</span>
+        <b>See what happened.</b>
+        <p>Review yesterday and the overnight session. Mark previous day's high, low and close; the overnight high and low; and the two or three higher-timeframe support and resistance levels that matter today. Note whether the macro is trending or ranging. Write your 3–5 levels down and commit: you will only act at these levels.</p>
+      </div>
+      <div class="step">
+        <span class="mini-label">Step 2 · 10:00–11:00 a.m. New York</span>
+        <b>Wait for the window.</b>
+        <p>The first minutes after the New York open are noisy. Let the opening move play out. Between 10:00 and 11:00 a.m. ET, be at your screen and be patient. No level reached in the window means no trade — and that is a perfectly good outcome.</p>
+      </div>
+      <div class="step">
+        <span class="mini-label">Step 3</span>
+        <b>Price reaches a marked level.</b>
+        <p>Wait for price to come to the level you marked before the open. Watch <em>how</em> it arrives: vertical and fast? A wick stabs the level and rejects? A slow grind? The arrival is part of the information.</p>
+      </div>
+      <div class="step">
+        <span class="mini-label">Step 4</span>
+        <b>Read the candle action: reversal or continuation?</b>
+        <p>At the level, read the Japanese candlesticks. A rejection wick or engulfing against the level suggests a <strong>reversal</strong>. A strong close through the level followed by a hold or retest suggests a <strong>continuation</strong>. Wait for a candle you can actually describe in plain words — not a shape you have to squint at.</p>
+      </div>
+      <div class="step">
+        <span class="mini-label">Step 5</span>
+        <b>Act only if the plan is already written — with risk defined.</b>
+        <p>Entry, invalidation (stop), target. If any of the three is missing, there is no trade. If price never gives you the confirmation you planned, there is no trade. You are following the evidence price gives you, not your opinion about what it "should" do.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hypothetical New York Open illustration: price runs into resistance between 10 and 11, rejects with a wick, and reverses">
+        <rect width="720" height="330" fill="#0b0f15"/>
+        <g stroke="#1a2230" stroke-width="1"><line x1="0" y1="60" x2="720" y2="60"/><line x1="0" y1="120" x2="720" y2="120"/><line x1="0" y1="180" x2="720" y2="180"/><line x1="0" y1="240" x2="720" y2="240"/><line x1="0" y1="300" x2="720" y2="300"/></g>
+        <rect x="20" y="70" width="680" height="24" fill="#e07a6b" opacity=".15"/>
+        <line x1="20" y1="82" x2="700" y2="82" stroke="#e07a6b" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="30" y="54" fill="#e07a6b" font-family="ui-monospace,Menlo,monospace" font-size="11">R1 — resistance marked BEFORE the open</text>
+        <rect x="20" y="262" width="680" height="24" fill="#4fbf92" opacity=".15"/>
+        <line x1="20" y1="274" x2="700" y2="274" stroke="#4fbf92" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="30" y="316" fill="#4fbf92" font-family="ui-monospace,Menlo,monospace" font-size="11">S1 — next level down</text>
+        <rect x="330" y="0" width="120" height="330" fill="#e6bd6c" opacity=".09"/>
+        <line x1="330" y1="0" x2="330" y2="330" stroke="#e6bd6c" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/>
+        <line x1="450" y1="0" x2="450" y2="330" stroke="#e6bd6c" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/>
+        <text x="390" y="20" text-anchor="middle" fill="#e6bd6c" font-family="ui-monospace,Menlo,monospace" font-size="11">10:00–11:00 ET</text>
+        <g stroke-width="2">
+          <line x1="70" y1="210" x2="70" y2="258" stroke="#4fbf92"/><rect x="64" y="222" width="12" height="26" rx="2" fill="#4fbf92"/>
+          <line x1="104" y1="198" x2="104" y2="244" stroke="#e07a6b"/><rect x="98" y="208" width="12" height="24" rx="2" fill="#e07a6b"/>
+          <line x1="138" y1="184" x2="138" y2="226" stroke="#4fbf92"/><rect x="132" y="194" width="12" height="22" rx="2" fill="#4fbf92"/>
+          <line x1="172" y1="170" x2="172" y2="214" stroke="#4fbf92"/><rect x="166" y="178" width="12" height="26" rx="2" fill="#4fbf92"/>
+          <line x1="206" y1="162" x2="206" y2="206" stroke="#e07a6b"/><rect x="200" y="172" width="12" height="22" rx="2" fill="#e07a6b"/>
+          <line x1="240" y1="150" x2="240" y2="194" stroke="#4fbf92"/><rect x="234" y="158" width="12" height="24" rx="2" fill="#4fbf92"/>
+          <line x1="274" y1="120" x2="274" y2="170" stroke="#4fbf92"/><rect x="268" y="128" width="12" height="30" rx="2" fill="#4fbf92"/>
+          <line x1="308" y1="108" x2="308" y2="146" stroke="#4fbf92"/><rect x="302" y="114" width="12" height="24" rx="2" fill="#4fbf92"/>
+          <line x1="352" y1="66" x2="352" y2="118" stroke="#cfd8e2"/><rect x="346" y="92" width="12" height="16" rx="2" fill="#e07a6b"/>
+          <line x1="386" y1="70" x2="386" y2="140" stroke="#e07a6b"/><rect x="380" y="84" width="12" height="42" rx="2" fill="#e07a6b"/>
+          <line x1="422" y1="106" x2="422" y2="186" stroke="#e07a6b"/><rect x="416" y="116" width="12" height="52" rx="2" fill="#e07a6b"/>
+          <line x1="466" y1="162" x2="466" y2="248" stroke="#e07a6b"/><rect x="460" y="172" width="12" height="54" rx="2" fill="#e07a6b"/>
+          <line x1="500" y1="222" x2="500" y2="286" stroke="#e07a6b"/><rect x="494" y="232" width="12" height="40" rx="2" fill="#e07a6b"/>
+          <line x1="534" y1="248" x2="534" y2="288" stroke="#4fbf92"/><rect x="528" y="256" width="12" height="24" rx="2" fill="#4fbf92"/>
+          <line x1="568" y1="236" x2="568" y2="278" stroke="#4fbf92"/><rect x="562" y="244" width="12" height="24" rx="2" fill="#4fbf92"/>
+        </g>
+        <!-- annotations -->
+        <g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#e6bd6c">
+          <text x="404" y="46">1) price arrives</text>
+          <text x="462" y="104">2) wick rejects,</text>
+          <text x="462" y="118">then bearish engulfing</text>
+          <text x="474" y="214" fill="#9aa7b6">3) trade plays out</text>
+          <text x="474" y="228" fill="#9aa7b6">toward the next level</text>
+        </g>
+        <circle cx="352" cy="68" r="14" fill="none" stroke="#e6bd6c" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </svg>
+      <div class="cap">Hypothetical illustration only — not a real setup, not a prediction, not a recommendation. Every trade can fail.</div>
+    </div>
+
+    <h3>Reversal or continuation — the two outcomes you plan for</h3>
+    <div class="grid two">
+      <div class="mini">
+        <span class="n">Reversal</span>
+        <h4>Price rejects the level</h4>
+        <p>Price reaches R1. A candle wicks into the level and closes back below it. A bearish candle (engulfing or strong close near the low) follows. The idea: sellers are stepping in at the level. Invalidation goes beyond the wick. Target: the next level down.</p>
+      </div>
+      <div class="mini">
+        <span class="n">Continuation</span>
+        <h4>Price accepts beyond the level</h4>
+        <p>Price pushes through R1 with a strong close, then pulls back to R1 and holds it from above (old resistance becomes support). The idea: buyers are accepting higher prices. Invalidation goes below the retest low. Target: the next level up.</p>
+      </div>
+    </div>
+
+    <h3>What "following smart money" means</h3>
+    <p>You are not trying to spy on anybody. You are reading the footprints of the bigger orders where they show up — in price. When price slams into a level and gets rejected, that is evidence. When it breaks a level and holds it, that is evidence. You are not guessing what the market will do. You are watching what the participants with size are actually doing at the exact place you expected them to act.</p>
+    <p class="muted small">No one can see the future. "Smart money" is a way of reading evidence — not a guarantee about who is on the other side.</p>
+
+    <h3>What invalidates the plan</h3>
+    <ul>
+      <li>Price never reaches a marked level during the window.</li>
+      <li>The level is reached outside 10:00–11:00 a.m. New York.</li>
+      <li>No candle confirmation — just a touch and chop.</li>
+      <li>Price is in the middle of a messy range with no clean level.</li>
+      <li>You did not write the plan before the session started.</li>
+      <li>You find yourself moving the line to make the setup fit.</li>
+    </ul>
+
+    <h3>Common mistakes with this strategy</h3>
+    <ol>
+      <li><strong>Chasing the open.</strong> The window exists for a reason: let the noise settle.</li>
+      <li><strong>Entering on the touch.</strong> Waiting for the candle action is half the method.</li>
+      <li><strong>Marking too many levels.</strong> Three to five. Clean chart, clear mind.</li>
+      <li><strong>Ignoring the macro.</strong> A 5-minute "reversal" against a strong daily trend is a harder trade.</li>
+      <li><strong>Revenge trading.</strong> A missed or losing trade does not earn you a second one.</li>
+    </ol>
+
+    <div class="quiz" data-quiz="q-nyo">
+      <div class="q">Quick check: the trade window in the New York Open strategy is…</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">9:30–9:45 a.m. New York, right at the open</button>
+        <button type="button" class="qopt" data-correct="1">10:00–11:00 a.m. New York</button>
+        <button type="button" class="qopt" data-correct="0">Any time price moves</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 06</h3>
+    <p>For the next three sessions, mark your levels before the open and watch only the 10:00–11:00 window. Write down every time price touched a level. For each touch, describe the candle action in one sentence: "rejection", "acceptance (continuation)", or "no signal". Do not take a trade yet if you are not ready — the drill is observation.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="nyo">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 07 RISK ============ -->
+  <section class="lesson wrap" id="risk" data-lesson="risk">
+    <div class="lesson-head"><span class="num">Lesson 07</span><span class="tag">Survival</span></div>
+    <h2>Risk, psychology &amp; your daily routine</h2>
+    <p class="lead">The strategy finds the trade. Risk management keeps you in the game long enough to use it.</p>
+
+    <h3>Three rules that outrank any setup</h3>
+    <ol>
+      <li><strong>Define your risk before you enter.</strong> Every position has a stop. Every stop is set before the entry, not after the loss.</li>
+      <li><strong>Risk a small, fixed amount per trade.</strong> Decide what one loss is allowed to cost you (many traders use a fixed percentage of their account; at first, keep it small). If you cannot afford the loss, the position is too big.</li>
+      <li><strong>No plan, no trade.</strong> If you cannot say in one sentence where your stop is and where your target is, you are guessing.</li>
+    </ol>
+
+    <div class="box gold">
+      <h3>Think in "R"</h3>
+      <p>Let <strong>1R</strong> be the amount you risk on one trade. If your stop is hit, you lose 1R. If price reaches a target twice as far away as your stop, that is a 2R win.</p>
+      <p>This is how professionals talk about trading: in risk units, not in dollars or "feelings". Win or loss, every trade is measured against the risk you planned.</p>
+      <p class="small muted">Example only: if your plan risks $100 (1R) to make $200 (2R), a single win covers two losing trades before costs. Nothing about that is guaranteed — it is simply a way to keep your risk under control. This is general education, not a suggestion about your money.</p>
+    </div>
+
+    <h3>Expect to be wrong</h3>
+    <p>No setup wins every time. A setup is a probability, not a promise. Losing trades are a cost of doing business. What matters is that one loss never becomes catastrophic — because your risk was defined and small.</p>
+    <ul>
+      <li>Never add to a losing position to "average down".</li>
+      <li>Never move your stop further away to avoid taking a loss.</li>
+      <li>Never double your size after a loss to win it back.</li>
+      <li>Take a break after a big loss or a big win. Both change your decisions.</li>
+    </ul>
+
+    <h3>Psychology: the quiet part of the strategy</h3>
+    <p>Patience is the trade. Most of the 10:00–11:00 window can pass with nothing to do — and that is the job. Your edge comes from taking only the setups you planned, in the window, at the level, with confirmation.</p>
+    <p>If you feel urgent, you are about to break a rule. Step back. There is another session tomorrow.</p>
+
+    <h3>Your daily routine</h3>
+    <table class="terms">
+      <tr><th>Before the open</th><td>Review overnight and yesterday. Mark 3–5 levels. Write your plan: level, possible reversal or continuation, invalidation, target. Check the economic calendar.</td></tr>
+      <tr><th>10:00–11:00 a.m. ET</th><td>Watch your levels. When price reaches one, read the candle action. Act only on the setup you wrote down. No level, no trade.</td></tr>
+      <tr><th>After the session</th><td>Journal every touch and every trade. Screenshot your marked chart. Grade the <em>process</em> — did you follow the rules? — not just the P&amp;L.</td></tr>
+      <tr><th>Weekly</th><td>Review which levels worked, which candle reads repeated, which rules you broke. Adjust the plan, never the rules mid-trade.</td></tr>
+    </table>
+
+    <div class="quiz" data-quiz="q-risk">
+      <div class="q">Quick check: when do you decide where your stop goes?</div>
+      <div class="qopts">
+        <button type="button" class="qopt" data-correct="0">After the trade goes against you</button>
+        <button type="button" class="qopt" data-correct="1">Before you enter the trade</button>
+        <button type="button" class="qopt" data-correct="0">Only if the trade is losing</button>
+      </div>
+      <div class="qfb"></div>
+    </div>
+
+    <h3>Drill 07</h3>
+    <p>Write your own one-page trading rule sheet: max risk per trade; which levels are eligible; what candle confirmation you need; when you are not allowed to trade (news, first minutes after the open, after two losses, when tired). Sign it. Keep it next to your screen.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="risk">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+  </section>
+
+  <!-- ============ 08 PRACTICE ============ -->
+  <section class="lesson wrap" id="practice" data-lesson="practice">
+    <div class="lesson-head"><span class="num">Lesson 08</span><span class="tag">Practice</span></div>
+    <h2>Your first 10 sessions + glossary</h2>
+    <p class="lead">Reading about price is not the same as reading price. Here is a simple, repeatable practice plan for your first ten sessions.</p>
+
+    <h3>The 10-session practice plan</h3>
+    <ol>
+      <li><strong>Sessions 1–3 — Observation only.</strong> Mark levels before the open. Watch 10:00–11:00. Write down every touch and the candle action in plain words. No trades.</li>
+      <li><strong>Sessions 4–6 — Plan every setup.</strong> Still no trades (or simulated only). For every touch, write the hypothetical plan: entry, stop, target. Compare with what happened.</li>
+      <li><strong>Sessions 7–10 — Follow the plan.</strong> If you choose to trade, trade the smallest size you can think in. One setup a day, maximum. Grade yourself on rule-following, not on money.</li>
+    </ol>
+
+    <h3>Session journal (print this)</h3>
+    <div class="scrollx" role="region" aria-label="Session journal table — scroll sideways on a phone" tabindex="0">
+    <table class="journal">
+      <tr><th>Date</th><th>Levels marked (3–5)</th><th>Touch in window?</th><th>Candle read</th><th>Plan / action</th><th>Rule-following grade A–F</th></tr>
+      <tr><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td></tr>
+      <tr><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td></tr>
+      <tr><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td></tr>
+      <tr><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td><td class="fill"> </td></tr>
+    </table>
+    </div>
+    <p class="small muted">Tip: screenshot your pre-session chart with the levels marked. Put it next to the journal entry every day.</p>
+
+    <h3>Practice checklist</h3>
+    <ul class="checklist">
+      <li>I can explain, in one sentence, why indicators lag price.</li>
+      <li>I can mark 3–5 clean levels before the market opens.</li>
+      <li>I can describe a candle in plain words at a level.</li>
+      <li>I can name the window and the 5 steps of the New York Open strategy.</li>
+      <li>I can state my stop and my target before I enter.</li>
+      <li>I can sit through a whole 10:00–11:00 window without forcing a trade.</li>
+      <li>I grade the process — not the P&amp;L.</li>
+    </ul>
+
+    <h3>Glossary</h3>
+    <table class="terms">
+      <tr><th>Bid / ask</th><td>The price buyers are willing to pay / the price sellers are asking.</td></tr>
+      <tr><th>Candlestick</th><td>One bar showing the open, high, low and close for a slice of time.</td></tr>
+      <tr><th>Body / wick</th><td>The open-to-close range / the extremes reached beyond the body.</td></tr>
+      <tr><th>Support / resistance</th><td>Price zones where buying / selling has previously stopped a move.</td></tr>
+      <tr><th>Reversal / continuation</th><td>Price turning back from a level / price carrying on after accepting a level.</td></tr>
+      <tr><th>Long / short</th><td>Buying to profit from a rise / selling to profit from a fall.</td></tr>
+      <tr><th>Stop loss</th><td>An order to exit where your idea is proven wrong.</td></tr>
+      <tr><th>Risk–reward (R)</th><td>The distance to your target versus the distance to your stop, measured in risk units.</td></tr>
+      <tr><th>Leverage</th><td>Controlling a large position with a small amount of capital — magnifies gains and losses.</td></tr>
+      <tr><th>Futures</th><td>Standardised contracts to buy or sell an asset at a set price on a future date, traded on an exchange.</td></tr>
+      <tr><th>Options</th><td>Contracts giving the right (not the obligation) to buy or sell an underlying at a set price before a date.</td></tr>
+      <tr><th>Forex</th><td>The foreign-exchange market where currencies are traded in pairs.</td></tr>
+      <tr><th>Retest</th><td>Price returning to a broken level to see if it holds from the other side.</td></tr>
+      <tr><th>Swing high / low</th><td>A prominent high or low that stands out on the chart.</td></tr>
+      <tr><th>Timeframe</th><td>How much time one candle represents (1-minute, 5-minute, daily…).</td></tr>
+    </table>
+
+    <h3>The last word</h3>
+    <p>If you take one thing from this course: <strong>stop guessing and learn to read price.</strong> You do not need a screen full of indicators. You need a handful of levels, a sharp eye for candle action, and the discipline to wait for the 10:00–11:00 window.</p>
+    <p>Mark your levels before the open. Be patient. Let price come to you. Follow the evidence.</p>
+    <p><em>— Shannon Taylor</em></p>
+
+    <div class="box">
+      <h3>Questions or a problem with your download?</h3>
+      <p>Email <strong>admin@taylordsolutions.org</strong> and we'll help.</p>
+    </div>
+
+    <div class="box risk">
+      <h3>⚠ Risk disclosure (repeat — please read again)</h3>
+      <p>This course is for education only and is not financial, investment, trading, tax or legal advice. It is not a recommendation or solicitation to buy or sell any instrument. Trading involves substantial risk of loss and is not suitable for everyone; leveraged products can lose money quickly. All examples, charts and setups are hypothetical illustrations, not real trades, not predictions and not guarantees. No earnings or results are promised. This course does not provide signals, managed accounts or personalised advice. Past performance does not guarantee future results. 18+ only. Consult a qualified professional before making any financial decision.</p>
+    </div>
+
+    <h3>Thank you</h3>
+    <p>You finished the course. Now do the reps: ten sessions, marked levels, patience, journal. That is where the skill is built.</p>
+    <p class="small muted">© 2026 Shannon Taylor Daniels. All rights reserved. The New York Open — Price Action Trading Course. Not affiliated with any exchange, tournament or event.</p>
+
+    <div class="complete-wrap">
+      <button type="button" class="done-btn" data-done="practice">Mark lesson complete</button>
+      <span class="done-note">Progress saves locally on this device.</span>
+    </div>
+    <a class="toplink" href="#start">Back to top ↑</a>
+  </section>
+</main>
+
+<footer class="cfoot">
+  <div class="wrap">
+    <div class="fbrand">The New York Open</div>
+    <p>A price-action trading course by Shannon Taylor. Support and resistance · Japanese candlesticks · the 10–11 a.m. New York window. No indicators.</p>
+    <p class="fine"><strong>Privacy.</strong> This file loads no analytics, cookies, external fonts or third-party scripts. It does not collect your personal information. If you email us, we use your email only to reply. Questions: admin@taylordsolutions.org.</p>
+    <p class="fine">© 2026 Shannon Taylor Daniels. All rights reserved. Educational purposes only — not financial, investment, trading, tax or legal advice. Trading involves substantial risk of loss. All charts are hypothetical illustrations. No results are promised. Not affiliated with any exchange, tournament or event. 18+ only.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'nyoCourseProgress_v1';
+  var ids = ['start','basics','micro-macro','indicators','candlesticks','levels','nyo','risk','practice'];
+  function load(){
+    try { var raw = localStorage.getItem(KEY); if(!raw) return {}; var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : {}; }
+    catch(e){ return {}; }
+  }
+  function save(state){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  var state = load();
+
+  function render(){
+    var done = 0;
+    ids.forEach(function(id){
+      var isDone = !!state[id];
+      if (isDone) done++;
+      var btn = document.querySelector('[data-done="'+id+'"]');
+      if (btn){
+        btn.classList.toggle('is-done', isDone);
+        btn.textContent = isDone ? '✓ Lesson complete' : 'Mark lesson complete';
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      }
+      var chip = document.querySelector('[data-chip="'+id+'"]');
+      if (chip) chip.classList.toggle('done', isDone);
+    });
+    var pct = Math.round(done / ids.length * 100);
+    var bar = document.getElementById('prog-bar');
+    var lab = document.getElementById('prog-label');
+    if (bar) bar.style.width = pct + '%';
+    if (lab) lab.textContent = done + ' / ' + ids.length + ' done';
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-done]');
+    if (b){
+      var id = b.getAttribute('data-done');
+      state[id] = !state[id];
+      save(state);
+      render();
+      return;
+    }
+    var opt = e.target.closest('.qopt');
+    if (opt){
+      var quiz = opt.closest('.quiz');
+      if (!quiz || quiz.getAttribute('data-answered') === '1') return;
+      var correct = opt.getAttribute('data-correct') === '1';
+      quiz.setAttribute('data-answered', '1');
+      var opts = quiz.querySelectorAll('.qopt');
+      for (var i=0;i<opts.length;i++){
+        if (opts[i].getAttribute('data-correct') === '1') opts[i].classList.add('correct');
+      }
+      if (!correct) opt.classList.add('wrong');
+      var fb = quiz.querySelector('.qfb');
+      if (fb){
+        fb.className = 'qfb ' + (correct ? 'ok' : 'no');
+        fb.textContent = correct ? 'Correct — nice read.' : 'Not quite. The correct answer is highlighted above. Read the lesson again if you need to.';
+      }
+    }
+  });
+
+  // active chip on scroll (IntersectionObserver, with fallback)
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-chip]'));
+  var sections = ids.map(function(id){ return document.getElementById(id === 'start' ? 'start-lesson' : id); }).filter(Boolean);
+  function setActive(id){
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-chip') === id); });
+    var active = document.querySelector('[data-chip="'+id+'"]');
+    if (active && active.scrollIntoView && window.matchMedia('(max-width: 760px)').matches){
+      try { active.scrollIntoView({block:'nearest', inline:'center'}); } catch(err){}
+    }
+  }
+  var current = 'start';
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('data-lesson');
+          if (id && id !== current){ current = id; setActive(id); }
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+  setActive('start');
+  render();
+})();
+</script>
+</body>
+</html>
