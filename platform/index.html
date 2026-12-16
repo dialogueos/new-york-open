@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<meta name="robots" content="noindex, nofollow">
+<title>The New York Open ‚Äî Member Platform</title>
+<style>
+  :root{
+    --paper:#f3eee2; --card:#fffbf2; --ink:#121820; --ink2:#27313d; --muted:#5d6774; --line:#d6ccb8;
+    --gold:#b9852f; --gold2:#e6bd6c; --dark:#0b0e14; --dark2:#121a26; --darkline:#28323f;
+    --up:#2f9d76; --down:#cf5344; --radius:20px; --shadow:0 18px 45px rgba(24,18,8,.12);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--paper);-webkit-text-size-adjust:100%}
+  body{margin:0;background:linear-gradient(180deg,#f7f2e8 0%,var(--paper) 30%,#efe8d9 100%);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  h1,h2,h3{letter-spacing:-.02em}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:0 0 10px}
+  h3{font-size:17px;margin:0 0 5px}
+  p{margin:0 0 11px}
+  .eyebrow{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;clip-path:none;background:#fff;padding:8px;z-index:300}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:12px 18px;font-weight:750;font-size:14.5px;text-decoration:none;border:1px solid transparent;transition:transform .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(180deg,#f0cd82,#dba94c);color:#1a1204}
+  .btn-dark{background:var(--ink);color:#f8f0df}
+  .btn-ghost{background:transparent;border-color:#b8a986;color:var(--ink)}
+
+  /* ---------- top bar (in-app) ---------- */
+  header.appbar{position:sticky;top:0;z-index:70;background:rgba(11,14,20,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1c2430;color:#f2ead9}
+  .appbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:980px;margin:0 auto;padding:9px 16px}
+  .ab-brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none}
+  .ab-mark{width:29px;height:29px;flex:0 0 auto}
+  .ab-name{font-family:var(--serif);font-size:13.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ab-sub{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#98a4b2;font-weight:700}
+  .ab-user{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#f0cd82,#c9963e);color:#1a1204;display:grid;place-items:center;font-weight:800;font-size:12px}
+  .ab-signout{background:transparent;border:1px solid #3a4657;color:#d9e0e8;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:700}
+  nav.apptabs{display:flex;gap:6px;overflow-x:auto;max-width:980px;margin:0 auto;padding:0 16px 8px;scrollbar-width:none}
+  nav.apptabs::-webkit-scrollbar{display:none}
+  nav.apptabs a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:750;color:#cbd5df;border:1px solid #303b4b;background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  nav.apptabs a.active{background:#e6bd6c;border-color:#e6bd6c;color:#160f02}
+
+  /* ---------- gate (signed out) ---------- */
+  .gate{min-height:calc(100vh - 52px);background:radial-gradient(110% 90% at 90% 0%,#1e2c3f 0%,var(--dark) 58%,#07090d 100%);color:#f6f0e3;padding:34px 0 48px}
+  .gate-grid{display:grid;gap:22px;align-items:center}
+  @media(min-width:880px){.gate-grid{grid-template-columns:1.05fr .95fr;gap:30px}}
+  .gate .eyebrow{color:var(--gold2)}
+  .gate h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,10.5vw,70px);line-height:.96;letter-spacing:-.03em;margin:0 0 14px}
+  .gate h1 em{font-style:italic;color:var(--gold2)}
+  .gate .lede{color:#cbd3dc;font-size:16.5px;max-width:52ch}
+  .gate .lede b{color:#fff4df}
+  .gate-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .gate-fact{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid #35404f;border-radius:999px;padding:5px 10px;color:#e9dfc7;background:rgba(255,255,255,.04)}
+  .gate-art{display:none}
+  @media(min-width:880px){.gate-art{display:block}}
+  .gate-art svg{display:block;width:100%;height:auto;border:1px solid var(--darkline);border-radius:20px;background:#080b10}
+  .signin-card{background:rgba(255,255,255,.055);border:1px solid #2d3848;border-radius:22px;padding:22px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .signin-card h2{font-size:26px;margin:0 0 6px;color:#f8f1df}
+  .signin-card p{color:#b7c1cd;font-size:14px}
+  .field{display:block;margin:0 0 12px}
+  .field span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#9aa6b5;margin-bottom:5px}
+  .field input{width:100%;border:1px solid #3a4657;background:rgba(255,255,255,.05);color:#f5eedc;border-radius:12px;padding:12px 13px;font-size:16px;outline:none}
+  .field input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(230,189,108,.18)}
+  .signin-card .btn{width:100%;margin-top:4px}
+  .signin-note{font-size:12px;color:#8b98a7;margin-top:10px}
+  .signin-links{margin-top:14px;padding-top:13px;border-top:1px solid #293444;font-size:13px;color:#aeb9c5;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .signin-links a{color:#e6c475;font-weight:700;text-decoration:none}
+  .ghost-btn{background:transparent;border:1px dashed #445062;color:#c6d0da;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;width:100%;margin-top:8px}
+
+  /* ---------- app (signed in) ---------- */
+  main.app{padding:20px 16px 60px;max-width:980px;margin:0 auto}
+  .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .page-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,8vw,46px);line-height:1.02;letter-spacing:-.025em;margin:0 0 6px}
+  .page-head .sub{color:var(--muted);font-size:14.5px;margin:0}
+  .card{background:rgba(255,251,242,.88);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 10px 26px rgba(39,31,16,.05)}
+  .card.dark{background:linear-gradient(160deg,#16212f,#0b0f16);border-color:#2a3444;color:#f0e8d7}
+  .card.dark .muted{color:#9fabb9}
+  .progress-card{display:grid;gap:14px}
+  @media(min-width:720px){.progress-card{grid-template-columns:1.15fr .85fr;align-items:center}}
+  .progress-num{font-family:var(--serif);font-size:46px;line-height:1;letter-spacing:-.03em;color:var(--gold2)}
+  .progress-num span{font-family:var(--sans);font-size:15px;letter-spacing:0;color:#a9b4c1;font-weight:600}
+  .pbar{height:9px;border-radius:99px;background:#233040;overflow:hidden;margin:10px 0 8px}
+  .pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c9963e,#f0cd82);border-radius:99px;transition:width .35s ease}
+  .progress-card h2{font-size:26px;margin:0 0 4px;color:#f8f1df}
+  .progress-card p{color:#b8c3d0;font-size:13.5px;margin-bottom:8px}
+  .progress-card .btn{width:100%}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 20px}
+  @media(max-width:520px){.stat-row{grid-template-columns:1fr;}}
+  .stat{background:rgba(255,251,242,.85);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .stat b{display:block;font-size:19px;letter-spacing:-.02em}
+  .stat span{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+  .sec-title h2{font-size:24px;margin:0}
+  .sec-title span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+  .lesson-list{display:grid;gap:9px}
+  .lesson-row{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;background:rgba(255,251,242,.88);border:1px solid var(--line);border-radius:16px;padding:12px 13px;text-decoration:none;transition:border-color .13s ease,transform .13s ease}
+  .lesson-row:hover{border-color:#bda87d;transform:translateY(-1px)}
+  .lesson-row.done{background:#f3f8ef;border-color:#b9d7c4}
+  .lesson-row .lnum{font-family:var(--serif);font-size:21px;color:var(--gold);line-height:1}
+  .lesson-row.done .lnum{color:var(--up)}
+  .lesson-row h3{margin:0 0 1px;font-size:15.5px}
+  .lesson-row p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
+  .lesson-row .chev{font-weight:800;color:#b19f7c;font-size:18px}
+  .pill{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:#efe2c4;border:1px solid #d9c48f;color:#74571c;margin-left:5px;vertical-align:1px}
+  .pill.vid{background:#e8eef5;border-color:#c0cddd;color:#3e5875}
+  .pill.done{background:#dff1e8;border-color:#b5dcc9;color:#1d664b}
+  .banner{margin-top:18px;background:#0e131b;color:#e9e2d2;border:1px solid #273040;border-radius:18px;padding:16px 17px}
+  .banner .eyebrow{color:var(--gold2)}
+  .banner h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 4px}
+  .banner p{font-size:13.5px;color:#b9c3ce;margin:0}
+  .banner a{color:#e6c475}
+
+  /* lesson view */
+  .backlink{display:inline-block;font-size:12.5px;font-weight:750;color:#7a6848;text-decoration:none;margin-bottom:12px}
+  .lv-head{margin-bottom:14px}
+  .lv-head .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:6px}
+  .lv-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,8vw,46px);line-height:1.03;letter-spacing:-.025em;margin:0 0 8px}
+  .lv-head .lead{font-size:17px;color:#34404d}
+  .video-slot{border-radius:20px;overflow:hidden;border:1px solid var(--darkline);background:#0a0e14;margin:14px 0 18px}
+  .video-placeholder{position:relative;padding:30px 18px 24px;color:#e9e2d2;text-align:center;background:radial-gradient(90% 100% at 50% 0%,#1c2939 0%,#0a0e14 70%)}
+  .play-ring{width:62px;height:62px;border-radius:50%;border:2px solid var(--gold2);display:grid;place-items:center;margin:0 auto 12px;color:var(--gold2);font-size:20px;padding-left:4px}
+  .video-placeholder .vp-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:7px}
+  .video-placeholder h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 5px;color:#f7f0de}
+  .video-placeholder p{font-size:13px;color:#aab6c4;max-width:46ch;margin:0 auto 4px}
+  .video-ready{padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:#efe7d3}
+  .video-ready .t{font-family:var(--serif);font-size:20px;margin:0}
+  .video-ready p{font-size:12px;color:#9aa7b5;margin:2px 0 0}
+  .video-caption{background:#0a0e14;border-top:1px solid var(--darkline);padding:8px 13px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:#8e9aa8}
+  .dirbox{border-top:1px solid var(--darkline);background:#0d121a;padding:11px 13px}
+  .dirbox summary{cursor:pointer;font-size:12px;font-weight:750;color:#b7a67f;list-style:none}
+  .dirbox summary::-webkit-details-marker{display:none}
+  .dirbox summary:after{content:" +";color:var(--gold2)}
+  .dirbox[open] summary:after{content:" ‚Äì"}
+  .dirbox form{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .dirbox input{flex:1 1 220px;min-width:0;border:1px solid #3a4657;background:#0c1119;color:#e9e2d2;border-radius:9px;padding:9px 10px;font-size:13px}
+  .dirbox button{border:1px solid #4b5a6e;background:#16202d;color:#e9e2d2;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700}
+  .dirbox .msg{font-size:11.5px;color:#8fa0b2;width:100%;margin-top:2px}
+  .lv-grid{display:grid;gap:12px}
+  @media(min-width:780px){.lv-grid{grid-template-columns:1fr 1fr}}
+  .takeaways{list-style:none;padding:0;margin:6px 0 0}
+  .takeaways li{position:relative;padding-left:25px;margin-bottom:9px;font-size:14.5px}
+  .takeaways li:before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+  .covers{list-style:none;padding:0;margin:6px 0 0}
+  .covers li{font-size:13.5px;color:#3a4653;padding:2px 0}
+  .covers li b{font-family:var(--mono);font-size:11px;color:var(--gold);margin-right:5px}
+  .lv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+  .done-btn{border:1px solid #bda87d;background:var(--card);color:var(--ink);border-radius:999px;padding:11px 17px;font-weight:750;font-size:14px}
+  .done-btn.is-done{background:#1d5f48;border-color:#1d5f48;color:#f3f8f1}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+  .pager a{font-size:13.5px;font-weight:750;text-decoration:none;color:#4c5870}
+  .pager a:hover{color:var(--ink)}
+  .pager .disabled{color:#b3a88f;font-weight:600;font-size:13.5px}
+
+  /* workbook + plan views */
+  .chapters{display:grid;gap:8px;margin-top:12px}
+  .chapter{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;background:rgba(255,251,242,.88);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-decoration:none}
+  .chapter .cn{font-family:var(--serif);font-size:19px;color:var(--gold)}
+  .chapter h3{font-size:14.5px;margin:0 0 1px}
+  .chapter p{font-size:12.5px;color:var(--muted);margin:0}
+  .plan-grid{display:grid;gap:12px;margin-top:14px}
+  @media(min-width:780px){.plan-grid{grid-template-columns:1fr 1fr}}
+  .plan-card{border-radius:20px;padding:20px 18px;border:1px solid var(--line);background:rgba(255,251,242,.9)}
+  .plan-card.dark{background:linear-gradient(160deg,#16212f,#0b0f16);border-color:#2a3444;color:#f0e8d7}
+  .plan-card.dark .muted{color:#a5b0bd}
+  .plan-card .price{font-family:var(--serif);font-size:46px;line-height:1;letter-spacing:-.03em;margin:6px 0 2px}
+  .plan-card .price span{font-family:var(--sans);font-size:14px;letter-spacing:0;color:#98a5b3;font-weight:600}
+  .plan-card .btn{width:100%;margin-top:10px}
+  .plan-card ul{list-style:none;padding:0;margin:10px 0 4px}
+  .plan-card li{font-size:13.5px;padding-left:22px;position:relative;margin-bottom:7px}
+  .plan-card li:before{content:"";position:absolute;left:2px;top:8px;width:10px;height:5px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+  .note-box{background:#fbf1ec;border:1px solid #e2b8ad;border-radius:16px;padding:14px 15px;font-size:12.5px;color:#603c34;margin-top:16px}
+  .note-box b{color:#862d20}
+  .studio-row{display:grid;grid-template-columns:1fr;gap:4px;background:rgba(255,251,242,.88);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+  @media(min-width:700px){.studio-row{grid-template-columns:180px 1fr auto;align-items:center;gap:9px}}
+  .studio-row label{font-size:13px;font-weight:750}
+  .studio-row input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;background:#fffdf8;color:var(--ink);min-width:0}
+  .studio-row button{border:1px solid #bda87d;background:var(--ink);color:#f6edda;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:750}
+  footer.appfoot{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:var(--muted)}
+  footer.appfoot a{color:#7c6a48}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#10151d;color:#f4ecd9;border:1px solid #2a3444;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;z-index:200;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div id="app"></div>
+<noscript><p style="padding:20px">The New York Open member platform needs JavaScript enabled. Education only ‚Äî not financial advice.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============ CONFIG ============ */
+  var CONFIG = {
+    oneTimeUrl: 'https://3827973628091.gumroad.com/l/new-york-open',
+    monthlyUrl: 'https://3827973628091.gumroad.com/l/new-york-open-member',
+    supportEmail: 'admin@taylordsolutions.org',
+    /* Loom walkthrough links ‚Äî paste the share URL for each lesson here once recorded.
+       Example: start: 'https://www.loom.com/share/xxxxxxxx'.
+       The Chief of Staff publishes updated links; director preview below can test links locally. */
+    videoLinks: {
+      start: '', basics: '', 'micro-macro': '', indicators: '',
+      candlesticks: '', levels: '', nyo: '', risk: '', practice: ''
+    }
+  };
+
+  /* ============ LESSON DATA ============ */
+  var LESSONS = [
+    { id:'start', n:'00', title:'Start Here', tag:'Orientation', blurb:'Why this course exists, how to use it ‚Äî and the risk disclosure.', videoTitle:'Welcome to The New York Open', videoLen:'1‚Äì2 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['What this course is (and what it is not)','How to use the workbook and platform','The method in 60 seconds'],
+      takeaways:['You don‚Äôt need all the indicators ‚Äî you need to understand price.','Indicators are lagging information of what is happening at price.','The method: mark levels before the open, then wait for the 10‚Äì11 a.m. ET window.','Education only. Trading involves substantial risk of loss. 18+.'] },
+    { id:'basics', n:'01', title:'Trading Basics', tag:'Foundations', blurb:'What trading is, the four markets, the words you need, and what moves price.', videoTitle:'The game of trading: markets, positions, price', videoLen:'3‚Äì5 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Stocks, options, Forex, futures ‚Äî in plain words','Long, short, position, stop, leverage','What moves price (and why most beginners lose)'],
+      takeaways:['A market is an auction; the chart is a record of decisions.','Stocks, options, Forex and futures all speak the language of price.','Long, short, position, stop, leverage ‚Äî know these five words.','Define invalidation before you enter; leverage magnifies both ways.'] },
+    { id:'micro-macro', n:'02', title:'Micro & Macro', tag:'Zoom', blurb:'Two lenses on the same chart: where to look, and when to act.', videoTitle:'Two lenses: macro and micro', videoLen:'3‚Äì4 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Macro: the big picture (daily, 4-hour)','Micro: the close-up (1‚Äì15 minute)','Combining both at a marked level'],
+      takeaways:['Macro tells you where to look; micro tells you when to act.','Mark the level on the higher timeframe; read the reaction on the lower.','Don‚Äôt trade the middle of the range ‚Äî wait for an edge.','The New York window for this course: 10‚Äì11 a.m. ET.'] },
+    { id:'indicators', n:'03', title:'Why Indicators Lag', tag:'Focus', blurb:'What indicators really are ‚Äî and the four things to watch instead.', videoTitle:'Why indicators lag price ‚Äî what I look at instead', videoLen:'3‚Äì5 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['What an indicator is built from','Why it responds after price moves','Level, reaction, candle action, context'],
+      takeaways:['Every indicator is calculated from price that already happened.','They respond after price moves ‚Äî they don‚Äôt lead.','Watch instead: level, reaction, candle action, context.','No indicators on the chart for this course.'] },
+    { id:'candlesticks', n:'04', title:'Japanese Candlesticks', tag:'Reading price I', blurb:'What one candle tells you ‚Äî and how to read it at a level.', videoTitle:'Reading a candle at a level', videoLen:'5‚Äì7 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Open, high, low, close, body, wicks','Rejection wicks, engulfing, doji, strong close','Why location matters more than the shape'],
+      takeaways:['A candle shows open, high, low and close for one slice of time.','Wicks show where price was rejected; bodies show who was in control.','Rejection wick, engulfing, doji, strong close ‚Äî read them in plain words.','The candle tells you what happened; the level tells you if it matters.'] },
+    { id:'levels', n:'05', title:'Support & Resistance', tag:'Reading price II', blurb:'Mark three to five clean levels before the open ‚Äî the same way every day.', videoTitle:'How I mark my levels before the open', videoLen:'5‚Äì7 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Support and resistance as zones','The five-step marking routine','Role reversal and the retest'],
+      takeaways:['Support and resistance are zones where traders remember prices.','Mark 3‚Äì5 clean levels before the session ‚Äî daily swings, prior day‚Äôs high/low/close, overnight high/low.','Draw zones, not laser lines; don‚Äôt move levels to fit the trade.','A level tells you where to pay attention ‚Äî not what will happen.'] },
+    { id:'nyo', n:'06', title:'The New York Open Strategy', tag:'The strategy', blurb:'The five steps, the 10‚Äì11 window, reversal or continuation, risk defined.', videoTitle:'The 10‚Äì11 window: the whole strategy on one chart', videoLen:'6‚Äì9 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Before the open: see what happened','10:00‚Äì11:00 a.m. ET: price reaches a marked level','Candle action: reversal or continuation ‚Äî then risk defined'],
+      takeaways:['Before the open: see what happened; mark your 3‚Äì5 levels.','10:00‚Äì11:00 a.m. ET: wait for price to reach a marked level.','Read the candle action: reversal or continuation.','Act only with risk defined: entry, invalidation, target. No level, no trade. No confirmation, no trade. No plan, no trade.'] },
+    { id:'risk', n:'07', title:'Risk, Psychology & Routine', tag:'Survival', blurb:'Three rules that outrank any setup, thinking in R, and the daily routine.', videoTitle:'My daily routine and risk rules', videoLen:'4‚Äì6 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Define risk before you enter','Think in R ‚Äî not in feelings','Pre-open, in-window, post-session routine'],
+      takeaways:['Define your risk before you enter; never move a stop further away.','Think in R: 1R is what one loss costs you.','Expect to be wrong ‚Äî one loss never becomes catastrophic.','Run the routine: pre-open, in-window, post-session. Grade the process.'] },
+    { id:'practice', n:'08', title:'Your First 10 Sessions', tag:'Practice', blurb:'A 10-session practice plan, journal, mastery checklist and glossary.', videoTitle:'How to practice: journal, review, repeat', videoLen:'3‚Äì4 min', videoStatus:'Script ready ‚Äî record with Loom',
+      covers:['Sessions 1‚Äì3 observe, 4‚Äì6 plan, 7‚Äì10 follow the plan','The session journal and mastery checklist','How to grade the process, not the P&L'],
+      takeaways:['Sessions 1‚Äì3 observe; 4‚Äì6 plan every touch; 7‚Äì10 follow the plan with the smallest size.','Journal every touch: levels, candle read, plan, grade.','Mastery is process, not P&L.','You‚Äôre done when you can sit through a window without forcing a trade.'] }
+  ];
+
+  /* ============ STORAGE ============ */
+  var SESSION_KEY='nyoPlatformSession_v1', USERS_KEY='nyoPlatformUsers_v1', PROGRESS_KEY='nyoPlatformProgress_v1', VIDEO_KEY='nyoPlatformVideoLinks_v1';
+  function read(key, fallback){ try{ var r=localStorage.getItem(key); return r ? JSON.parse(r) : fallback; }catch(e){ return fallback; } }
+  function write(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function getUser(){ return read(SESSION_KEY, null); }
+  function getUsers(){ return read(USERS_KEY, {}); }
+  function progress(){ var u=getUser(); if(!u) return {}; var all=read(PROGRESS_KEY, {}); return all[u.email] || {}; }
+  function saveProgress(p){ var u=getUser(); if(!u) return; var all=read(PROGRESS_KEY, {}); all[u.email]=p; write(PROGRESS_KEY, all); }
+  function videoLinks(){ var local=read(VIDEO_KEY, {}); var out={}; LESSONS.forEach(function(l){ out[l.id] = local[l.id] || CONFIG.videoLinks[l.id] || ''; }); return out; }
+  function doneCount(){ var p=progress(); return LESSONS.filter(function(l){ return !!p[l.id]; }).length; }
+  function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2600); }
+
+  /* ============ SMALL SHARED MARKUP ============ */
+  function markSvg(){ return '<svg class="ab-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1017" stroke="#2c3746"/><line x1="12" y1="46" x2="52" y2="46" stroke="#5d6a78" stroke-width="2" stroke-dasharray="3 3"/><line x1="12" y1="24" x2="52" y2="24" stroke="#c99b43" stroke-width="2"/><line x1="21" y1="29" x2="21" y2="44" stroke="#4fbf92" stroke-width="3"/><rect x="17" y="33" width="8" height="8" rx="1.5" fill="#4fbf92"/><line x1="32" y1="18" x2="32" y2="36" stroke="#e3bd6d" stroke-width="3"/><rect x="28" y="22" width="8" height="10" rx="1.5" fill="#e3bd6d"/><line x1="43" y1="28" x2="43" y2="52" stroke="#e07a6b" stroke-width="3"/><rect x="39" y="34" width="8" height="12" rx="1.5" fill="#e07a6b"/></svg>'; }
+
+  function appbar(view){
+    var u = getUser();
+    var tabs = [['home','Library','#/home'],['workbook','Workbook','#/workbook'],['plan','Membership','#/plan']];
+    var tabsHtml = tabs.map(function(t){ return '<a href="'+t[2]+'" class="'+(view===t[0]?'active':'')+'">'+t[1]+'</a>'; }).join('') + '<a href="#/studio" class="'+(view==='studio'?'active':'')+'">Studio</a>';
+    var initial = (u && u.name ? u.name.trim().charAt(0) : (u && u.email ? u.email.charAt(0) : 'M')).toUpperCase();
+    return '<header class="appbar"><div class="appbar-in"><a class="ab-brand" href="#/home">'+markSvg()+'<span><span class="ab-name">The New York Open</span><br><span class="ab-sub">Member platform</span></span></a><div class="ab-user"><span class="avatar" aria-hidden="true">'+esc(initial)+'</span><button type="button" class="ab-signout" data-action="signout">Sign out</button></div></div><nav class="apptabs" aria-label="Member platform">'+tabsHtml+'</nav></header>';
+  }
+
+  /* ============ VIEWS ============ */
+  function viewGate(){
+    return '<div class="gate"><div class="wrap gate-grid"><div><div class="eyebrow">The New York Open ¬∑ Member platform</div><h1>Your library.<br><em>Your progress.</em></h1><p class="lede">Sign in to go through <b>The New York Open</b> ‚Äî the <b>$1</b> price-action course by Shannon Taylor. Track your lessons, open your workbook, and watch the <b>Loom walkthroughs</b> as they drop.</p><div class="gate-facts"><span class="gate-fact">8 lessons + Start Here</span><span class="gate-fact">$1 one-time course</span><span class="gate-fact">$1/month member access</span><span class="gate-fact">Education only</span></div></div><div><div class="signin-card"><div class="eyebrow" style="color:#e6bd6c">Member sign-in</div><h2>Welcome back.</h2><p>Enter your email to continue. No password needed in this preview.</p><form id="signin-form" autocomplete="on"><label class="field"><span>Email</span><input id="si-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label><label class="field"><span>First name (optional ‚Äî for your greeting)</span><input id="si-name" name="name" type="text" autocomplete="given-name" placeholder="Shannon"></label><button class="btn btn-gold" type="submit">Continue to my library ‚Üí</button></form><button type="button" class="ghost-btn" data-action="preview-signin">Just preview it ‚Äî sign in as a sample member</button><p class="signin-note">Preview build: your sign-in and progress stay in this browser only. Real member accounts and billing connect next.</p><div class="signin-links"><span>New here?</span><a href="'+CONFIG.oneTimeUrl+'" target="_blank" rel="noopener">Get the course ‚Äî $1</a><a href="'+CONFIG.monthlyUrl+'" target="_blank" rel="noopener">Member access ‚Äî $1/month</a></div></div></div></div><p class="small" style="text-align:center;color:#7f8a98;margin-top:22px">Education only ¬∑ not financial advice ¬∑ trading involves substantial risk of loss ¬∑ 18+</p></div>';
+  }
+
+  function viewHome(){
+    var u = getUser();
+    var p = progress();
+    var done = doneCount();
+    var pct = Math.round(done / LESSONS.length * 100);
+    var next = LESSONS.filter(function(l){ return !p[l.id]; })[0] || LESSONS[LESSONS.length-1];
+    var rows = LESSONS.map(function(l){
+      var isDone = !!p[l.id];
+      return '<a class="lesson-row'+(isDone?' done':'')+'" href="#/lesson/'+l.id+'"><span class="lnum">'+l.n+'</span><span><h3>'+esc(l.title)+(isDone?' <span class="pill done">Done</span>':'')+'</h3><p>'+esc(l.blurb)+'</p></span><span class="chev" aria-hidden="true">‚Ä∫</span></a>';
+    }).join('');
+    return appbar('home')+'<main class="app wrap" id="app">'+
+      '<div class="page-head"><div><div class="eyebrow">Member library</div><h1>Welcome back'+(u && u.name ? ', '+esc(u.name.split(' ')[0]) : '')+'.</h1><p class="sub">The New York Open ‚Äî read the chart, not the indicators.</p></div><a class="btn btn-dark" href="'+(next?'#/lesson/'+next.id:'#/home')+'">'+(done? 'Continue learning ‚Üí' : 'Start Lesson 00 ‚Üí')+'</a></div>'+
+      '<div class="card dark progress-card"><div><div class="eyebrow" style="color:#e6bd6c">Course progress</div><div class="progress-num">'+done+'<span> / '+LESSONS.length+' lessons complete</span></div><div class="pbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div><p>'+(done===0?'Start with Start Here ‚Äî it takes two minutes and sets the rules.':(done<LESSONS.length?'Keep going. '+(LESSONS.length-done)+' lesson'+(LESSONS.length-done===1?'':'s')+' left.':'You finished the course. Now do the reps ‚Äî practice sessions and journal.') )+'</p></div><div><h2>'+esc(next.title)+'</h2><p>'+(done? 'Next up: '+esc(next.tag)+' ¬∑ '+esc(next.blurb) : 'Begin with the orientation lesson: '+esc(next.blurb))+'</p><a class="btn btn-gold" href="#/lesson/'+next.id+'">'+(done?'Revisit: ':'Open: ')+esc(next.title)+' ‚Üí</a></div></div>'+
+      '<div class="stat-row"><div class="stat"><b>'+LESSONS.length+'</b><span>Lessons</span></div><div class="stat"><b>'+Object.keys(videoLinks()).filter(function(k){return !!videoLinks()[k];}).length+' / '+LESSONS.length+'</b><span>Loom videos live</span></div><div class="stat"><b>$1<span style="font-size:13px;font-weight:600;color:var(--muted)"> /month</span></b><span>Member access</span></div></div>'+
+      '<div class="sec-title"><h2>Lessons</h2><span>'+done+' / '+LESSONS.length+' complete</span></div>'+
+      '<div class="lesson-list">'+rows+'</div>'+
+      '<div class="banner"><div class="eyebrow">Coming next</div><h3>Loom walkthroughs are being recorded.</h3><p>Shannon is recording a short video walkthrough for every lesson ‚Äî how he actually reads the chart. The slots are ready; they will appear in each lesson as they land. <a href="#/studio">Director preview ‚Üí</a></p></div>'+
+      '<footer class="appfoot">Education only ¬∑ not financial, investment, trading, tax or legal advice ¬∑ Trading involves substantial risk of loss ¬∑ 18+ only ¬∑ No signals, no managed accounts, no results promised. <a href="mailto:'+CONFIG.supportEmail+'">'+CONFIG.supportEmail+'</a></footer>'+
+      '</main>';
+  }
+
+  function viewLesson(id){
+    var idx = -1; for (var i=0;i<LESSONS.length;i++){ if (LESSONS[i].id===id){ idx=i; break; } }
+    if (idx<0) return viewHome();
+    var l = LESSONS[idx]; var u=getUser(); var p=progress(); var isDone=!!p[l.id];
+    var vids = videoLinks(); var link = vids[l.id] || '';
+    var videoHtml;
+    if (link){
+      videoHtml = '<div class="video-ready"><div><div class="eyebrow" style="color:#e6bd6c">Loom walkthrough</div><p class="t">'+esc(l.videoTitle)+'</p><p>'+esc(l.videoLen)+' ¬∑ Education only ‚Äî not financial advice</p></div><a class="btn btn-gold" href="'+esc(link)+'" target="_blank" rel="noopener">Watch the walkthrough ‚Üí</a></div>';
+    } else {
+      videoHtml = '<div class="video-placeholder"><div class="play-ring" aria-hidden="true">‚ñ∂</div><div class="vp-eyebrow">Loom walkthrough ¬∑ '+esc(l.videoLen)+' ¬∑ coming soon</div><h3>'+esc(l.videoTitle)+'</h3><p>The script is written and the slot is ready. Shannon is recording this walkthrough with Loom ‚Äî it will appear here.</p></div>'+
+        '<details class="dirbox"><summary>Director preview ‚Äî paste a Loom link to test it here</summary><form data-form="setvideo" data-lesson="'+l.id+'"><input type="url" name="link" placeholder="https://www.loom.com/share/‚Ä¶" aria-label="Loom share link for this lesson" value="'+esc((read(VIDEO_KEY,{})[l.id])||'')+'"><button type="submit">Preview link</button><div class="msg">Saved on this device only. Send the final links to the Chief of Staff to publish for everyone.</div></form></details>';
+    }
+    var covers = l.covers.map(function(c,i){ return '<li><b>0'+(i+1)+'</b> '+esc(c)+'</li>'; }).join('');
+    var tasks = l.takeaways.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('');
+    var prev = idx>0 ? '<a href="#/lesson/'+LESSONS[idx-1].id+'">‚Üê '+esc(LESSONS[idx-1].title)+'</a>' : '<span class="disabled">‚Üê Start of course</span>';
+    var next = idx<LESSONS.length-1 ? '<a href="#/lesson/'+LESSONS[idx+1].id+'">'+esc(LESSONS[idx+1].title)+' ‚Üí</a>' : '<a href="#/home">Back to library ‚Üí</a>';
+    return appbar('home')+'<main class="app wrap" id="app">'+
+      '<a class="backlink" href="#/home">‚Üê All lessons</a>'+
+      '<div class="lv-head"><div class="kicker">Lesson '+esc(l.n)+' ¬∑ '+esc(l.tag)+'</div><h1>'+esc(l.title)+'</h1><p class="lead">'+esc(l.blurb)+'</p></div>'+
+      '<div class="video-slot">'+videoHtml+'<div class="video-caption">Illustrations are hypothetical ‚Äî not real trades, not predictions. Education only.</div></div>'+
+      '<div class="lv-grid"><div class="card"><h3>What this walkthrough covers</h3><ul class="covers">'+covers+'</ul></div><div class="card"><h3>Key takeaways</h3><ul class="takeaways">'+tasks+'</ul></div></div>'+
+      '<div class="card" style="margin-top:12px"><h3>In your workbook</h3><p class="small muted" style="margin:0">The full text, diagrams, drills and journal for this lesson live in your $1 course workbook (HTML + printable PDF). Keep it open alongside the walkthrough.</p></div>'+
+      '<div class="lv-actions"><button type="button" class="done-btn'+(isDone?' is-done':'')+'" data-action="toggle-done" data-lesson="'+l.id+'" aria-pressed="'+(isDone?'true':'false')+'">'+(isDone?'‚úì Lesson complete':'Mark lesson complete')+'</button><span class="small muted">'+ (isDone ? 'Nice. Progress saved.' : 'Progress saves in this browser.') +'</span></div>'+
+      '<div class="pager">'+prev+next+'</div>'+
+      '</main>';
+  }
+
+  function viewWorkbook(){
+    var p=progress();
+    var chapters = LESSONS.map(function(l){
+      return '<a class="chapter" href="#/lesson/'+l.id+'"><span class="cn">'+l.n+'</span><span><h3>'+esc(l.title)+(p[l.id]?' <span class="pill done">Done</span>':'')+'</h3><p>'+esc(l.blurb)+'</p></span></a>';
+    }).join('');
+    return appbar('workbook')+'<main class="app wrap" id="app">'+
+      '<div class="page-head"><div><div class="eyebrow">Your workbook</div><h1>The pamphlet.</h1><p class="sub">The New York Open ‚Äî the $1 course workbook. Eight lessons + Start Here, original diagrams, drills, journal and glossary.</p></div></div>'+
+      '<div class="card dark"><div class="eyebrow" style="color:#e6bd6c">What you bought for $1</div><h2 style="font-size:26px">Read it. Mark it up. Do the drills.</h2><p class="muted">Your workbook is the full text: HTML for your phone and a printable PDF. Use the chapters below to jump to the matching lesson in the platform; use the workbook pages for the detail and the drills.</p><a class="btn btn-gold" href="'+CONFIG.oneTimeUrl+'" target="_blank" rel="noopener">Course page ‚Äî $1</a></div>'+
+      '<div class="chapters">'+chapters+'</div>'+
+      '<div class="note-box"><b>Note:</b> Education only ‚Äî not financial, investment, trading, tax or legal advice. Trading involves substantial risk of loss. All charts are hypothetical illustrations. No results are promised. 18+ only.</div>'+
+      '</main>';
+  }
+
+  function viewPlan(){
+    var p=progress(); var done=doneCount();
+    return appbar('plan')+'<main class="app wrap" id="app">'+
+      '<div class="page-head"><div><div class="eyebrow">Membership</div><h1>Always $1.</h1><p class="sub">The course is $1 ‚Äî forever. Keep going over the material for $1 a month.</p></div></div>'+
+      '<div class="plan-grid">'+
+        '<div class="plan-card dark"><div class="eyebrow" style="color:#e6bd6c">The course</div><div class="price">$1 <span>one-time</span></div><p class="muted">Own the course: the complete workbook (mobile HTML + printable PDF) and the member library.</p><ul><li>8 lessons + Start Here</li><li>Original diagrams, drills &amp; journal</li><li>Mobile HTML + printable PDF</li></ul><a class="btn btn-gold" href="'+CONFIG.oneTimeUrl+'" target="_blank" rel="noopener">Get the course ‚Äî $1</a><p class="small muted" style="margin-top:9px">Checkout on Gumroad. If it says not yet for sale, the store is finishing payout setup.</p></div>'+
+        '<div class="plan-card"><div class="eyebrow">Member access</div><div class="price" style="color:var(--ink)">$1 <span style="color:var(--muted)">/ month</span></div><p class="muted">Keep going over the material ‚Äî the member platform, Loom walkthroughs as they drop, and new value added every month.</p><ul><li>Member platform access &amp; progress</li><li>Loom walkthroughs as they are added</li><li>New member-only drills &amp; breakdowns</li></ul><a class="btn btn-dark" href="'+CONFIG.monthlyUrl+'" target="_blank" rel="noopener">Start member access ‚Äî $1/month</a><p class="small muted" style="margin-top:9px">Billed monthly by Gumroad. Manage or cancel from your Gumroad account.</p></div>'+
+      '</div>'+
+      '<div class="card" style="margin-top:14px"><h3>Your progress on this device</h3><p class="small muted" style="margin-bottom:6px">'+done+' of '+LESSONS.length+' lessons marked complete. Progress is stored in this browser only in the preview.</p><div class="pbar" style="background:#e7dcc6;margin:8px 0 0"><i style="width:'+Math.round(done/LESSONS.length*100)+'%;background:linear-gradient(90deg,#c9963e,#e6bd6c)"></i></div></div>'+
+      '<div class="note-box"><b>Important:</b> Education only ‚Äî not financial, investment, trading, tax or legal advice. No signals, no alerts, no managed accounts, no personalised advice. No earnings or results are promised. Trading involves substantial risk of loss. 18+ only. Billed monthly by Gumroad; manage or cancel from your Gumroad account.</div>'+
+      '</main>';
+  }
+
+  function viewStudio(){
+    var links = videoLinks();
+    var rows = LESSONS.map(function(l){
+      return '<form class="studio-row" data-form="setvideo" data-lesson="'+l.id+'"><label for="vl-'+l.id+'">'+l.n+' ¬∑ '+esc(l.title)+'</label><input id="vl-'+l.id+'" type="url" name="link" placeholder="https://www.loom.com/share/‚Ä¶" value="'+esc(links[l.id]||'')+'"><button type="submit">Save preview</button></form>';
+    }).join('');
+    return appbar('studio')+'<main class="app wrap" id="app">'+
+      '<div class="page-head"><div><div class="eyebrow">Director preview</div><h1>Loom links.</h1><p class="sub">Paste each Loom share link to preview the lesson video slot on this device. Send the final links to the Chief of Staff to publish them for all members.</p></div></div>'+
+      '<div class="card">'+rows+'<p class="small muted" style="margin:8px 0 0">Links entered here are stored only in this browser (localStorage). They do not change the public platform until published by the Chief of Staff.</p></div>'+
+      '<div class="note-box"><b>How to record:</b> see <code>LOOM_RECORDING_KIT</code> ‚Äî every lesson has a script, shot list, target length and compliance note ready.</div>'+
+      '</main>';
+  }
+
+  /* ============ ROUTER ============ */
+  function parseHash(){
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    var parts = h.split('/').filter(Boolean);
+    if (!parts.length) return { name:'home' };
+    if (parts[0]==='lesson' && parts[1]) return { name:'lesson', id:parts[1] };
+    if (parts[0]==='workbook' || parts[0]==='plan' || parts[0]==='studio') return { name:parts[0] };
+    return { name:'home' };
+  }
+
+  function render(){
+    var root = document.getElementById('app');
+    var u = getUser();
+    if (!u){ root.innerHTML = viewGate(); return; }
+    var r = parseHash();
+    var html = r.name==='lesson' ? viewLesson(r.id) : r.name==='workbook' ? viewWorkbook() : r.name==='plan' ? viewPlan() : r.name==='studio' ? viewStudio() : viewHome();
+    root.innerHTML = html;
+    window.scrollTo(0,0);
+  }
+
+  /* ============ EVENTS ============ */
+  document.addEventListener('submit', function(e){
+    var f = e.target;
+    if (!f || !f.getAttribute) return;
+    if (f.id === 'signin-form'){
+      e.preventDefault();
+      var email = (document.getElementById('si-email').value || '').trim().toLowerCase();
+      var name = (document.getElementById('si-name').value || '').trim();
+      if (!email || email.indexOf('@') < 1) return;
+      var users = getUsers(); if (name) users[email] = { name:name, lastSeen:Date.now() }; else if (!users[email]) users[email] = { name:'', lastSeen:Date.now() };
+      write(USERS_KEY, users); write(SESSION_KEY, { email:email, name:users[email].name || '' });
+      if (!location.hash || location.hash === '#/signin') location.hash = '#/home'; else render();
+      return;
+    }
+    if (f.getAttribute('data-form') === 'setvideo'){
+      e.preventDefault();
+      var lid = f.getAttribute('data-lesson'); var inp = f.querySelector('input[name=link]'); var val = (inp && inp.value || '').trim();
+      var cur = read(VIDEO_KEY, {});
+      if (val) cur[lid] = val; else delete cur[lid];
+      write(VIDEO_KEY, cur);
+      toast(val ? 'Preview link saved for this lesson (this device only)' : 'Preview link cleared');
+      if (parseHash().name === 'lesson') render(); else render();
+      return;
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-action');
+    if (act === 'signout'){ try{ localStorage.removeItem(SESSION_KEY); }catch(err){} location.hash=''; render(); return; }
+    if (act === 'preview-signin'){
+      var users = getUsers(); users['preview@example.com'] = { name:'Preview Member', lastSeen:Date.now() };
+      write(USERS_KEY, users); write(SESSION_KEY, { email:'preview@example.com', name:'Preview Member' });
+      location.hash = '#/home'; if (location.hash === '#/home') render(); return;
+    }
+    if (act === 'toggle-done'){
+      var lid = t.getAttribute('data-lesson'); var p = progress(); p[lid] = !p[lid]; saveProgress(p); render();
+      return;
+    }
+  });
+
+  window.addEventListener('hashchange', function(){
+    if (!getUser()){ render(); return; }
+    render();
+  });
+
+  /* ============ BOOT ============ */
+  render();
+})();
+</script>
+</body>
+</html>
