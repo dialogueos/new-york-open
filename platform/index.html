@@ -214,6 +214,8 @@
   .chart-box svg{display:block;width:100%;height:auto}
   .chart-box .cc{font-family:var(--mono);font-size:10px;color:#8e9aa8;padding:8px 11px;border-top:1px solid var(--darkline)}
   .hidden{display:none!important}
+  .reader-frame{width:100%;height:78vh;min-height:520px;border:1px solid var(--line);border-radius:16px;background:#fff;display:block;margin-top:12px}
+  .reader-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
   .jentry{background:rgba(255,251,242,.88);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px}
   .jentry .jh{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
   .jentry p{font-size:13.5px;margin:5px 0 0;color:#333f4c}
@@ -305,6 +307,16 @@
   function practiceFor(){ var u=getUser(); if(!u) return {}; var all=read(PRACTICE_KEY, {}); return all[u.email] || {}; }
   function savePracticeFor(obj){ var u=getUser(); if(!u) return; var all=read(PRACTICE_KEY, {}); all[u.email]=obj; write(PRACTICE_KEY, all); }
   function conceptLinks(){ var local=read(VIDEO_KEY, {}); var out={}; Object.keys(CONFIG.conceptLinks).forEach(function(k){ out[k]=local[k]||CONFIG.conceptLinks[k]||''; }); return out; }
+  function maybeImportWorkbookProgress(){
+    try {
+      var u = getUser(); if (!u) return;
+      var wb = read('nyoCourseProgress_v1', null); if (!wb || typeof wb !== 'object') return;
+      var all = read(PROGRESS_KEY, {}); var cur = all[u.email] || {}; var changed = 0;
+      LESSONS.forEach(function(l){ if (wb[l.id] && !cur[l.id]) { cur[l.id] = true; changed++; } });
+      if (changed){ all[u.email] = cur; write(PROGRESS_KEY, all); }
+    } catch(e){}
+  }
+
 
   /* ============ SMALL SHARED MARKUP ============ */
   function markSvg(){ return '<svg class="ab-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#0c1017" stroke="#2c3746"/><line x1="12" y1="46" x2="52" y2="46" stroke="#5d6a78" stroke-width="2" stroke-dasharray="3 3"/><line x1="12" y1="24" x2="52" y2="24" stroke="#c99b43" stroke-width="2"/><line x1="21" y1="29" x2="21" y2="44" stroke="#4fbf92" stroke-width="3"/><rect x="17" y="33" width="8" height="8" rx="1.5" fill="#4fbf92"/><line x1="32" y1="18" x2="32" y2="36" stroke="#e3bd6d" stroke-width="3"/><rect x="28" y="22" width="8" height="10" rx="1.5" fill="#e3bd6d"/><line x1="43" y1="28" x2="43" y2="52" stroke="#e07a6b" stroke-width="3"/><rect x="39" y="34" width="8" height="12" rx="1.5" fill="#e07a6b"/></svg>'; }
@@ -390,8 +402,18 @@
     }).join('');
     return appbar('workbook')+'<main class="app wrap" id="app">'+
       '<div class="page-head"><div><div class="eyebrow">Your workbook</div><h1>The pamphlet.</h1><p class="sub">The New York Open - the free course workbook. Eight lessons + Start Here, original diagrams, drills, journal and glossary.</p></div></div>'+
-      '<div class="card dark"><div class="eyebrow" style="color:#e6bd6c">Free workbook</div><h2 style="font-size:26px">Read it. Mark it up. Do the drills.</h2><p class="muted">Your workbook is the full text: HTML for your phone and a printable PDF. This tab is your chapter index - jump to the matching lesson in the platform, then open the workbook pages for the detail and the drills.</p><a class="btn btn-gold" href="../course/The_New_York_Open_Course.html" target="_blank" rel="noopener">Open the workbook (HTML) &rarr;</a></div>'+
+      '<div class="card dark"><div class="eyebrow" style="color:#e6bd6c">Free workbook</div><h2 style="font-size:26px">Read it. Mark it up. Do the drills.</h2><p class="muted">Your workbook is the full text: HTML for your phone and a printable PDF. Read it right here, or use the chapter index below to jump into the matching lesson on the platform.</p><a class="btn btn-gold" href="#/workbook/read">Read the workbook here &rarr;</a><p class="small muted" style="margin-top:9px"><a href="../course/The_New_York_Open_Course.html" target="_blank" rel="noopener" style="color:#e6c475;font-weight:700">Open in a new tab</a> &middot; <a href="../course/The_New_York_Open_Course.pdf" target="_blank" rel="noopener" style="color:#e6c475;font-weight:700">Download the PDF</a></p></div>'+
       '<div class="chapters">'+chapters+'</div>'+
+      '<div class="note-box"><b>Note:</b> Education only - not financial, investment, trading, tax or legal advice. Trading involves substantial risk of loss. All charts are hypothetical illustrations. No results are promised. 18+ only.</div>'+
+      '</main>';
+  }
+
+  function viewWorkbookRead(){
+    return appbar('workbook')+'<main class="app wrap" id="app">'+
+      '<a class="backlink" href="#/workbook">&larr; Workbook</a>'+
+      '<div class="page-head"><div><div class="eyebrow">The workbook</div><h1>Read it here.</h1><p class="sub">The full free workbook - 8 lessons + Start Here, diagrams, drills, journal and glossary. If the frame does not load, use the links below.</p></div></div>'+
+      '<div class="reader-bar"><a class="btn btn-dark" href="../course/The_New_York_Open_Course.html" target="_blank" rel="noopener">Open in new tab &rarr;</a><a class="btn btn-ghost" href="../course/The_New_York_Open_Course.pdf" target="_blank" rel="noopener">Download PDF &rarr;</a><span class="small muted">Free - no payment or account required.</span></div>'+
+      '<iframe class="reader-frame" src="../course/The_New_York_Open_Course.html" title="The New York Open - course workbook" loading="lazy"></iframe>'+
       '<div class="note-box"><b>Note:</b> Education only - not financial, investment, trading, tax or legal advice. Trading involves substantial risk of loss. All charts are hypothetical illustrations. No results are promised. 18+ only.</div>'+
       '</main>';
   }
@@ -513,6 +535,7 @@
     var parts = h.split('/').filter(Boolean);
     if (!parts.length) return { name:'home' };
     if (parts[0]==='lesson' && parts[1]) return { name:'lesson', id:parts[1] };
+    if (parts[0]==='workbook' && parts[1]==='read') return { name:'workbookRead' };
     if (parts[0]==='workbook' || parts[0]==='plan') return { name:parts[0] };
     if (parts[0]==='studio') return { name: DIRECTOR ? 'studio' : 'home' };
     if (parts[0]==='practice'){
@@ -533,6 +556,7 @@
     var html;
     if (r.name==='lesson') html = viewLesson(r.id);
     else if (r.name==='workbook') html = viewWorkbook();
+    else if (r.name==='workbookRead') html = viewWorkbookRead();
     else if (r.name==='plan') html = viewPlan();
     else if (r.name==='studio') html = viewStudio();
     else if (r.name==='practice') html = viewPractice();
@@ -556,6 +580,7 @@
       if (!email || email.indexOf('@') < 1) return;
       var users = getUsers(); if (name) users[email] = { name:name, lastSeen:Date.now() }; else if (!users[email]) users[email] = { name:'', lastSeen:Date.now() };
       write(USERS_KEY, users); write(SESSION_KEY, { email:email, name:users[email].name || '' });
+      maybeImportWorkbookProgress();
       if (!location.hash || location.hash === '#/signin') location.hash = '#/home'; else render();
       return;
     }
@@ -595,6 +620,7 @@
     if (act === 'preview-signin'){
       var users = getUsers(); users['preview@example.com'] = { name:'Preview Member', lastSeen:Date.now() };
       write(USERS_KEY, users); write(SESSION_KEY, { email:'preview@example.com', name:'Preview Member' });
+      maybeImportWorkbookProgress();
       location.hash = '#/home'; if (location.hash === '#/home') render(); return;
     }
     if (act === 'toggle-done'){
@@ -640,6 +666,7 @@
   });
 
   /* ============ BOOT ============ */
+  maybeImportWorkbookProgress();
   render();
 })();
 </script>
