@@ -34,6 +34,7 @@ h1{font-family:Georgia,serif;font-size:clamp(1.9rem,4.8vw,3rem);font-weight:500;
 <h1 id="step-title" tabindex="-1">Check what came before</h1>
 <p id="step-copy" class="say">Before I mark a level, I look at the prior day, Asia and London. I also check when important news is due.</p>
 <p id="step-tip" class="tip">What happened? What is due? What will I watch?</p>
+<p id="founder-recap" hidden>This is the process I personally use when I trade futures and currencies. My mentor taught me this, and I spent tens of thousands of dollars learning it. I’m giving you the basics so you have something solid to build on. But my eyes are my eyes. Go test it for yourself. Write down where it works, where it doesn’t, and what you see that I might miss.</p>
 <div id="quiz" class="quiz" hidden>
 <h2>Quick check</h2>
 <button type="button" id="wrong">Take the trade anyway.</button>
@@ -174,7 +175,7 @@ function show(i,focus){
  const l=step<0?prep:lesson[step];
  $('step-title').textContent=l.title;$('step-copy').textContent=l.text;$('step-tip').textContent=l.tip;
  $('progress-label').textContent='Step '+(step+2)+' of 6';$('progress').value=step+2;$('back').disabled=step===-1;
- $('quiz').hidden=step!==4;$('feedback').textContent='';$('next').hidden=step===4;$('restart').hidden=step!==4;$('session-practice').hidden=step!==4;
+ $('founder-recap').hidden=step!==4;$('quiz').hidden=step!==4;$('feedback').textContent='';$('next').hidden=step===4;$('restart').hidden=step!==4;$('session-practice').hidden=step!==4;
  $('candles').disabled=step<2;$('candles').title=step<2?'Mark the line chart first. Candles are available at step 3.':'Show candles on the same data';
  $('mode-controls').hidden=step<0;
  $('data-label').textContent=step<0?'Fictional earlier highs and lows · no set session hours':'Same fictional prices · 5-minute bars · Eastern Time';
